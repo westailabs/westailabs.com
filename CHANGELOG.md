@@ -2,6 +2,12 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — company voice sweep (`feat/company-voice-hero`)
+- Public pages now use "we" / "West AI Labs" when speaking for the company (Jason West, 29 Nov 2026: "I" stays on LinkedIn and X). Nav and footer read "How We Work" and point at `#how-we-work`. Homepage About is third person; Contact says "email us". /local/ service copy uses "we"; the About Jason section is third person, with Galley's wording edits. Customer FAQ questions that use "I"/"my" for the reader are unchanged. Research articles had no company-voice first person to change. The share card (`assets/og-image.png`, 1200×630) now uses the approved hero line "Bringing AI to Ozarks businesses, on your terms." `docs/BRAND.md` voice guidance matches the company "we" for the website. The public contact address is `info@westailabs.com` (replacing `jason@westailabs.com` on the homepage, `/local/`, and in the footer). The homepage `#contact` and `/local/` `#lp-contact` sections now share the heading “Contact us” (kicker “Contact”).
+
+### Changed — company voice hero (`feat/company-voice-hero`)
+- Homepage hero and first-person fixes (approved by Jason West, 29 Nov 2026): H1 is now "Bringing AI to Ozarks businesses, on your terms." The subhead describes West AI Labs setting up private, working AI for Springfield, Branson and the Ozarks. The primary button is "Book a free 30-minute look" (to `/local/#lp-contact`); the secondary link is "Larger organization? Book a systems review →" (to `#contact`). Services, How we work, and Open source kickers and copy shift from first person to company voice. The How we work section id was later renamed to `#how-we-work`, and About and Contact were updated, in the company voice sweep above.
+
 ### Added — SEO and share cards (`fix/seo-and-research-cards-v2`)
 - Per-page SEO and share cards via `jekyll-seo-tag` (`{% seo %}` in the default layout): canonical and `og:url` are the page's own absolute URL, `og:type` is article on research pages, and each page has a single Twitter card. A research article's `excerpt` is its page description.
 - `jekyll-sitemap` (`/sitemap.xml`), `robots.txt` (points at the sitemap), and `jekyll-feed` (`/feed.xml` for the research collection; the default posts feed moves to `/feed/posts.xml`).
