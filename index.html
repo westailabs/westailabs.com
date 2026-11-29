@@ -39,12 +39,17 @@ description: "West AI Labs builds private, production-ready AI systems behind th
 .home .principles h3{font-size:1.35rem;line-height:1.3;margin-bottom:.6rem}
 .home .principles p{color:var(--muted);margin:0}
 
-/* Open source */
+/* Open source: two groups of repo cards, plus a GitHub link */
+.home .repo-group{margin-bottom:2.5rem}
+.home .repo-group h3{font-size:1.35rem;line-height:1.3;margin-bottom:.6rem}
+.home .repo-group .group-intro{color:var(--muted);max-width:640px;margin-bottom:1.25rem}
 .home .repos{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;border-top:1px solid var(--line)}
 .home .repos a{display:block;padding:1.2rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.home .repos a:only-child{grid-column:1/-1}
 .home .repos a:hover .repo-name{text-decoration:underline}
 .home .repo-name{font-family:var(--mono);font-size:.95rem;color:var(--accent);font-weight:600}
 .home .repo-desc{display:block;color:var(--muted);font-size:.95rem;margin-top:.25rem}
+.home .section-more{margin-top:1.5rem}
 
 /* Writing */
 .home .posts{list-style:none;border-top:1px solid var(--line)}
@@ -132,17 +137,25 @@ description: "West AI Labs builds private, production-ready AI systems behind th
 
 <section id="opensource">
 <div class="wrap">
-  <p class="kicker">Open source</p>
-  <h2>The Nebulus Stack</h2>
-  <p class="intro">The open-source tools we build with, for running AI locally. They're all on GitHub.</p>
-  <div class="repos">
-    <a href="https://github.com/westailabs/nebulus-gantry" target="_blank" rel="noopener"><span class="repo-name">nebulus-gantry</span><span class="repo-desc">A private AI chat interface for your team, like ChatGPT but running on your own data and hardware.</span></a>
-    <a href="https://github.com/westailabs/nebulus-prime" target="_blank" rel="noopener"><span class="repo-name">nebulus-prime</span><span class="repo-desc">Everything you need to run AI on your own servers, packaged and ready to deploy.</span></a>
-    <a href="https://github.com/westailabs/nebulus-edge" target="_blank" rel="noopener"><span class="repo-name">nebulus-edge</span><span class="repo-desc">AI on a single desktop computer, tuned for Apple Silicon. No server room required.</span></a>
-    <a href="https://github.com/westailabs/nebulus-core" target="_blank" rel="noopener"><span class="repo-name">nebulus-core</span><span class="repo-desc">The shared foundation under the rest of the stack.</span></a>
-    <a href="https://github.com/westailabs/nebulus-atom" target="_blank" rel="noopener"><span class="repo-name">nebulus-atom</span><span class="repo-desc">An AI assistant for the command line that runs tasks and uses tools.</span></a>
-    <a href="https://github.com/westailabs/nebulus-forge" target="_blank" rel="noopener"><span class="repo-name">nebulus-forge</span><span class="repo-desc">A project starter kit for AI engineers, with clean structure and sensible defaults.</span></a>
+  <p class="kicker">{{ site.data.projects.kicker }}</p>
+  <h2>{{ site.data.projects.heading }}</h2>
+  <p class="intro">{{ site.data.projects.intro }}</p>
+  {%- comment %}Cards come from _data/projects.yml. A project with enabled: false is hidden.{% endcomment %}
+  {%- for group in site.data.projects.groups %}
+    {%- assign visible = group.projects | where: "enabled", true %}
+    {%- if visible.size > 0 %}
+  <div class="repo-group" id="{{ group.id }}">
+    <h3>{{ group.heading }}</h3>
+    <p class="group-intro">{{ group.intro }}</p>
+    <div class="repos">
+      {%- for project in visible %}
+      <a href="{{ project.url }}" target="_blank" rel="noopener"><span class="repo-name">{{ project.name }}</span><span class="repo-desc">{{ project.blurb }}</span></a>
+      {%- endfor %}
+    </div>
   </div>
+    {%- endif %}
+  {%- endfor %}
+  <p class="section-more"><a href="{{ site.data.projects.more_url }}" class="textlink" target="_blank" rel="noopener">{{ site.data.projects.more_label }}</a></p>
 </div>
 </section>
 
