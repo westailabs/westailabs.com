@@ -1,0 +1,40 @@
+# Homepage Open Source section (`#opensource` in index.html).
+# The template only renders projects with enabled: true.
+
+kicker: Open source
+heading: Tools we run, and how to build your own
+intro: Everything here is free and public on GitHub.
+more_label: "More of our projects on GitHub →"
+more_url: https://github.com/westailabs
+
+groups:
+  - id: what-we-run
+    heading: What we run
+    intro: Open-source software we use to put private AI to work.
+    projects:
+      - name: nebulus-gantry
+        url: https://github.com/westailabs/nebulus-gantry
+        blurb: Private AI chat that runs on your own server, answers from your documents, and remembers past conversations.
+        enabled: true
+      # hidden until README is ready
+      - name: nebulus-conductor
+        url: https://github.com/westailabs/nebulus-conductor
+        blurb: A rule check that runs before an AI agent acts, so it only does what you've allowed.
+        enabled: false
+  - id: learn-ai
+    heading: Learn AI
+    intro: Hands-on material for learning how AI agents work by building one yourself. Best if you're comfortable at a command line.
+    projects:
+      - name: build-an-ai-agent
+        url: https://github.com/westailabs/build-an-ai-agent
+        blurb: "A step-by-step course on running your own AI agent: memory, tools, approvals and schedules, from real production lessons."
+        enabled: true
+      - name: neo-harness
+        url: https://github.com/westailabs/neo-harness
+        blurb: "An early-stage example of the structure around an AI agent: clear steps, lasting memory, and built-in limits."
+        enabled: true
+      # hidden until README is ready
+      - name: ai-inference-lab
+        url: https://github.com/westailabs/ai-inference-lab
+        blurb: A six-phase lab that builds a working AI service on Google Cloud, all defined in Terraform.
+        enabled: false
