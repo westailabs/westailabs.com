@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — company voice hero (`feat/company-voice-hero`)
+- Homepage hero and first-person fixes (approved by Jason West, 29 Nov 2026): H1 is now "Bringing AI to Ozarks businesses, on your terms." The subhead describes West AI Labs setting up private, working AI for Springfield, Branson and the Ozarks. The primary button is "Book a free 30-minute look" (to `/local/#lp-contact`); the secondary link is "Larger organization? Book a systems review →" (to `#contact`). Services, How we work, and Open source kickers and copy shift from first person to company voice. The How we work section id stays `#how-i-work` because the nav and footer still link there. About and Contact are unchanged.
+
 ### Changed — cyberpunk theme (`feat/cyberpunk-theme`)
 - Site-wide restyle to the approved charcoal and single-cyan palette (approved by Jason West, 29 Nov 2026): background `#1e2024`, raised surfaces `#262930`, text `#e2e8f0`, muted `#94a3b8`, one accent `#22d3ee`. Tokens are defined once in `:root` in `_layouts/default.html` and used by the homepage, `/local/`, the research listing, and the article layout. The paper tokens and the `--cyan` / `--violet` / `--paper*` / `--ink` aliases are gone; `/local/`'s page-level colors and `/research/`'s hardcoded `#fffdf9` now use the shared tokens. Violet is not used.
 - Hairlines use a new derived neutral `--line` `#6a7483` (muted at 64% over the background), which clears 3:1 non-text contrast on both backgrounds. Footer links and the legal line are full-opacity muted (6.36:1), not faded.
