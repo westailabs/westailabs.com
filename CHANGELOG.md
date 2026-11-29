@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Added — homepage hero background (`feat/hero-background`)
+- The homepage hero now has a server-room photo behind the type, under a solid charcoal scrim (`color-mix` of `--bg` at 50% on desktop, 70% on mobile; no gradient), a faint grid and scanline texture, and a small decorative terminal readout (`$ west-ai-labs --hero` / `ready.`, `aria-hidden`) with a static cyan cursor. Images ship as AVIF/WebP/JPG at 1600w and 800w (`assets/hero/`, 26 KB AVIF on desktop), with brand charcoal as the fallback. All hero text keeps WCAG AA contrast on desktop and mobile. The photo is illustrative and AI-generated, not a picture of our equipment.
+
 ### Changed — open source section (`feat/open-source-section`)
 - Homepage `#opensource` is now two groups, "What we run" and "Learn AI", instead of "The Nebulus Stack". Cards come from `_data/projects.yml` (an `enabled` flag; `nebulus-conductor` and `ai-inference-lab` stay off). Idle Nebulus repos (prime, edge, core, atom, forge) are dropped from the page in favor of a "More of our projects on GitHub →" link to https://github.com/westailabs. Section id `#opensource` and the nav/footer "Open Source" labels are unchanged.
 
