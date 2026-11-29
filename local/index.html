@@ -143,6 +143,7 @@ permalink: /local/
 .lp details p{color:var(--muted);margin:10px 0 2px}
 .lp .contact{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:34px;text-align:center}
 .lp .email{display:block;margin-top:12px;color:var(--muted);font-size:16px}
+.lp .contact .social-links{justify-content:center}
 @media (max-width:720px){
   .lp{font-size:17px}
   .lp .lp-hero{padding:48px 0 5.5rem;background-position:left center}
@@ -258,6 +259,7 @@ ready. <span class="cursor"></span></pre>
       <h2>About Jason</h2>
       <p>Jason West is a Navy veteran with 30+ years in software and systems engineering who works today as an AI Platform Engineer. He lives in Springfield and founded West AI Labs to bring practical, supervised AI to the businesses around him.</p>
       <p style="color:var(--muted)">He runs his own work on AI helpers every day under the same rules we set up for you: drafts first, and nothing goes out without a person's OK. We only recommend what we'd trust in our own work.</p>
+      {% include social-links.html links=site.data.social.personal %}
     </div>
   </div>
 </section>
@@ -280,8 +282,9 @@ ready. <span class="cursor"></span></pre>
       <h2>Contact us</h2>
       <p>Let's find the job you'd most like to hand off</p>
       <p class="sub" style="margin:0 auto 12px">Book a free 30-minute look. No pressure and no jargon, just a conversation about your week.</p>
-      <a class="lp-btn" href="mailto:info@westailabs.com?subject=Free%2030-minute%20look">Email us to book a free look</a>
-      <a class="email" href="mailto:info@westailabs.com?subject=Free%2030-minute%20look">info@westailabs.com</a>
+      <a class="lp-btn" href="mailto:{{ site.data.social.email }}?subject=Free%2030-minute%20look">Email us to book a free look</a>
+      <a class="email" href="mailto:{{ site.data.social.email }}?subject=Free%2030-minute%20look">{{ site.data.social.email }}</a>
+      {% include social-links.html links=site.data.social.company %}
     </div>
   </div>
 </section>
