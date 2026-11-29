@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — open source section (`feat/open-source-section`)
+- Homepage `#opensource` is now two groups, "What we run" and "Learn AI", instead of "The Nebulus Stack". Cards come from `_data/projects.yml` (an `enabled` flag; `nebulus-conductor` and `ai-inference-lab` stay off). Idle Nebulus repos (prime, edge, core, atom, forge) are dropped from the page in favor of a "More of our projects on GitHub →" link to https://github.com/westailabs. Section id `#opensource` and the nav/footer "Open Source" labels are unchanged.
+
 ### Changed — company voice sweep (`feat/company-voice-hero`)
 - Public pages now use "we" / "West AI Labs" when speaking for the company (Jason West, 29 Nov 2026: "I" stays on LinkedIn and X). Nav and footer read "How We Work" and point at `#how-we-work`. Homepage About is third person; Contact says "email us". /local/ service copy uses "we"; the About Jason section is third person, with Galley's wording edits. Customer FAQ questions that use "I"/"my" for the reader are unchanged. Research articles had no company-voice first person to change. The share card (`assets/og-image.png`, 1200×630) now uses the approved hero line "Bringing AI to Ozarks businesses, on your terms." `docs/BRAND.md` voice guidance matches the company "we" for the website. The public contact address is `info@westailabs.com` (replacing `jason@westailabs.com` on the homepage, `/local/`, and in the footer). The homepage `#contact` and `/local/` `#lp-contact` sections now share the heading “Contact us” (kicker “Contact”).
 

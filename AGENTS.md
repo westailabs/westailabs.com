@@ -32,6 +32,7 @@ JEKYLL_ENV=production bundle exec jekyll build  # production build into _site/
 | `assets/` | Images, fonts (`assets/fonts/`), og card |
 | `docs/` | Repo docs, including the brand guide (excluded from the build) |
 | `scripts/` | OG card generator and brand contrast checks (excluded from the build) |
+| `_data/` | Site data files (homepage project cards in `projects.yml`) |
 | `_config.yml` | Site config, collections, build excludes |
 | `CNAME` | Custom domain. Do not change |
 
