@@ -133,10 +133,12 @@ footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top
       <a href="/#opensource">Open Source</a>
       <a href="/research/">Research</a>
       <a href="/#about">About</a>
-      <a href="mailto:info@westailabs.com">info@westailabs.com</a>
-      <a href="https://github.com/westailabs" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:{{ site.data.social.email }}">{{ site.data.social.email }}</a>
+      {% for link in site.data.social.company %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}">{{ link.name }}</a>
+      {% endfor %}
     </div>
-    <div class="footer-legal">© 2026 West AI Labs LLC. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. Code <a href="https://github.com/westailabs/westailabs.com/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</div>
+    <div class="footer-legal">© 2026 {{ site.data.social.legal_name }}. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. Code <a href="https://github.com/westailabs/westailabs.com/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</div>
   </div>
 </div>
 </footer>

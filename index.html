@@ -273,7 +273,7 @@ ready. <span class="cursor"></span></pre>
     <p>Jason West is a Navy veteran with 30+ years in software and systems engineering. He's spent his career untangling legacy systems and making complex infrastructure work, and now he does the same with AI.</p>
     <p>He founded West AI Labs to do that work properly: no hype, no vaporware, just systems that run.</p>
     <p class="small"><strong>Built for:</strong> defense, healthcare, financial services, manufacturing, local businesses, and any organization where data can't leave the building.</p>
-    {% include social-links.html %}
+    {% include social-links.html links=site.data.social.personal %}
   </div>
 </div>
 </section>
@@ -283,10 +283,11 @@ ready. <span class="cursor"></span></pre>
   <p class="kicker">Contact</p>
   <h2>Contact us</h2>
   <p>Whether you need a systems review, a deployment partner, or just want to talk shop, email us.</p>
-  <p><a class="email" href="mailto:info@westailabs.com">info@westailabs.com</a></p>
+  <p><a class="email" href="mailto:{{ site.data.social.email }}">{{ site.data.social.email }}</a></p>
   <ul class="contact-list">
-    <li><a href="https://www.linkedin.com/company/west-ai-labs" target="_blank" rel="noopener" aria-label="West AI Labs on LinkedIn">LinkedIn</a></li>
-    <li><a href="https://github.com/westailabs" target="_blank" rel="noopener" aria-label="West AI Labs on GitHub">GitHub</a></li>
+    {% for link in site.data.social.company %}
+    <li><a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}">{{ link.name }}</a></li>
+    {% endfor %}
   </ul>
 </div>
 </section>
