@@ -41,12 +41,13 @@ permalink: /local/
 .lp ul.checks b{color:var(--text)}
 .lp .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .lp .about{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start}
-.lp .avatar{width:120px;height:120px;border-radius:50%;background:var(--panel);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:13px;text-align:center}
+.lp .avatar{position:relative;overflow:hidden;width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(167,139,250,.22));border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:34px;font-weight:700;letter-spacing:1px}
+.lp .avatar::after{content:"";position:absolute;inset:0;background:url("/assets/images/jason-local.jpg") center/cover no-repeat}
 .lp details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
 .lp summary{cursor:pointer;font-weight:600}
 .lp details p{color:var(--muted2);margin:10px 0 2px}
 .lp .contact{background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(167,139,250,.12));border:1px solid var(--line);border-radius:18px;padding:34px;text-align:center}
-.lp .placeholder{display:inline-block;border:2px dashed #facc15;color:#facc15;border-radius:10px;padding:12px 18px;font-weight:600;margin-top:8px}
+.lp .email{display:block;margin-top:12px;color:var(--muted2);font-size:16px}
 @media (max-width:720px){
   .lp{font-size:17px}
   .lp .lp-hero{padding:48px 0 40px}
@@ -133,10 +134,10 @@ permalink: /local/
 
 <section id="about">
   <div class="wrap about">
-    <div class="avatar">Photo<br>placeholder</div>
+    <div class="avatar" role="img" aria-label="Jason West">JW</div>
     <div>
       <h2>About Jason</h2>
-      <p>I'm Jason West. I've worked in IT for about 30 years, and today I'm an AI platform engineer. I live in Springfield, and I founded West AI Labs to bring practical, supervised AI to the businesses around me.</p>
+      <p>I'm Jason West. Navy veteran. 30+ years in software and systems engineering, and today I'm an AI platform engineer. I live in Springfield, and I founded West AI Labs to bring practical, supervised AI to the businesses around me.</p>
       <p style="color:var(--muted)">I run my own team of AI helpers every day under the same rules I'll set up for you: drafts first, and my OK before anything goes out. I'll only recommend something I'd trust in my own work.</p>
     </div>
   </div>
@@ -158,8 +159,8 @@ permalink: /local/
     <div class="contact">
       <h2>Let's find the job you'd most like to hand off</h2>
       <p class="sub" style="margin:0 auto 12px">Book a free 30-minute look. No pressure and no jargon, just a conversation about your week.</p>
-      <!-- TODO(Jason): replace this placeholder with the chosen contact method (email, phone, or booking link) before merging to main. -->
-      <div class="placeholder">TODO: contact method (email / phone / booking link) to be decided by Jason</div>
+      <a class="lp-btn" href="mailto:jason@westailabs.com?subject=Free%2030-minute%20look">Email me to book a free look</a>
+      <a class="email" href="mailto:jason@westailabs.com?subject=Free%2030-minute%20look">jason@westailabs.com</a>
     </div>
   </div>
 </section>
