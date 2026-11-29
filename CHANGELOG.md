@@ -1,5 +1,11 @@
 # CHANGELOG — westailabs.com
 
+## [Unreleased] — 2026-11-29
+
+### Added
+- `/local/` page (`local/index.html`) for Springfield and Branson area business owners: what the local AI practice does, how it works (free 30-minute look, assessment, two-week pilot, setup, monthly care), the approval and ownership rules, who it's for, and a short bio. No prices listed. The contact block is a TODO placeholder until the contact method is chosen.
+- "Local Businesses" link in the site nav (`_layouts/default.html`).
+
 ## [Unreleased] — 2026-02-27
 
 ### Added
