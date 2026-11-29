@@ -1,6 +1,11 @@
 # Founder social profiles shown in the About Jason / founder bio.
-# Add a row (name, url, label, icon) to publish another profile.
+# These are personal links only. Company profiles belong in Contact.
+# Add a row (name, url, label, icon) to publish another personal profile.
 - name: LinkedIn
   url: https://linkedin.com/in/jlwestsr
   label: Jason West on LinkedIn
   icon: icon-linkedin.svg
+- name: GitHub
+  url: https://github.com/jlwestsr
+  label: Jason West on GitHub
+  icon: icon-github.svg
