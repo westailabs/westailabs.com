@@ -11,6 +11,7 @@
 
 ### Changed — SEO
 - Removed the hardcoded Open Graph and Twitter tags that pointed every page's `og:url` at the homepage, reused the site-wide description, and emitted `twitter:card` twice.
+- `/local/` title front matter is now "Your Community's AI Engineer" (jekyll-seo-tag appends "| West AI Labs"), so the browser title stays the same and `og:title` no longer reads "Engineer West AI Labs". Removed the unused `og_*` / `twitter_*` front matter from the homepage and `/local/`.
 
 ### Changed — cyberpunk theme (`feat/cyberpunk-theme`)
 - Site-wide restyle to the approved charcoal and single-cyan palette (approved by Jason West, 29 Nov 2026): background `#1e2024`, raised surfaces `#262930`, text `#e2e8f0`, muted `#94a3b8`, one accent `#22d3ee`. Tokens are defined once in `:root` in `_layouts/default.html` and used by the homepage, `/local/`, the research listing, and the article layout. The paper tokens and the `--cyan` / `--violet` / `--paper*` / `--ink` aliases are gone; `/local/`'s page-level colors and `/research/`'s hardcoded `#fffdf9` now use the shared tokens. Violet is not used.
