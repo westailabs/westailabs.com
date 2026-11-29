@@ -262,6 +262,12 @@ class BrandRuleTests(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertEqual(emoji.findall(text), [])
 
+    def test_no_faux_italic(self) -> None:
+        # Only the roman Source Serif 4 is loaded, so no live CSS may ask for italic.
+        for name, css in self.css.items():
+            with self.subTest(file=name):
+                self.assertIsNone(re.search(r"font-style\s*:\s*(italic|oblique)", css, flags=re.IGNORECASE))
+
     def test_fonts_are_self_hosted(self) -> None:
         head = self.sources["_layouts/default.html"]
         self.assertNotIn("fonts.googleapis.com", head)

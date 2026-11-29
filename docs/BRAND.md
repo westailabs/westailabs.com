@@ -12,8 +12,9 @@ This file is repo documentation. It is excluded from the Jekyll build (`docs` an
 Where each look lives:
 
 - **`e5d16b2`**: the pre-refresh dark / cyberpunk snapshot (charcoal, cyan, and violet, with gradient text and a glass nav). Historical reference only.
-- **`origin/main` `3c7fe6c`**: same tree as the old `develop` `ce5647d`, the warm paper look. This is what the live site deploys until the theme branch is merged.
+- **`develop` `ce5647d`**: the paper refresh. `main` first deployed it at `3c7fe6c` ("Merge develop into main: homepage refresh").
 - **`develop` `f113051`**: the paper look plus the `/local/` "Who it's for" copy change.
+- **`origin/main` `ac4d80f`**: same tree as `develop` `f113051`, the warm paper look. This is what the live site deploys until the theme branch is merged.
 - **`feat/cyberpunk-theme`** (this branch, cut from `develop` `f113051`): the approved charcoal / single-cyan palette applied site-wide. Local only.
 
 The intended look is restrained cyberpunk: dark charcoal fields, one neon cyan accent, and typographic craft that reads as something a person designed, not as a generic "AI startup" template.
@@ -28,7 +29,7 @@ python3 scripts/brand_contrast.py --markdown
 python3 scripts/test_brand_contrast.py
 ```
 
-Sources: `_layouts/default.html`, `index.html` (homepage CSS under `.home`), `local/index.html`, `_layouts/research.html`, `research/index.html`, `scripts/make_og_image.py`, and assets under `assets/`. The comparison is the pre-refresh dark snapshot at `e5d16b2` (the last `main` commit with the dark palette, immediately before the homepage-refresh merge) versus the paper look, and the applied theme on `feat/cyberpunk-theme` (base: `develop` `f113051`). The paper look first shipped in `develop` `ce5647d` (= `origin/main` `3c7fe6c`); `f113051` changed only `/local/` copy and the CHANGELOG, not styles, so the paper CSS is the same at both. Below, a bare `develop` means that paper look at the base `f113051`. There is no `assets/css` directory; all CSS is inline in those files.
+Sources: `_layouts/default.html`, `index.html` (homepage CSS under `.home`), `local/index.html`, `_layouts/research.html`, `research/index.html`, `scripts/make_og_image.py`, and assets under `assets/`. The comparison is the pre-refresh dark snapshot at `e5d16b2` (the last `main` commit with the dark palette, immediately before the homepage-refresh merge) versus the paper look (live on `origin/main` `ac4d80f`, same tree as `develop` `f113051`), and the applied theme on `feat/cyberpunk-theme` (base: `develop` `f113051`). The paper look first shipped in `develop` `ce5647d` (deployed by `main` at `3c7fe6c`); `f113051` changed only `/local/` copy and the CHANGELOG, not styles, so the paper CSS is the same at both. Below, a bare `develop` means that paper look at the base `f113051`. There is no `assets/css` directory; all CSS is inline in those files.
 
 ---
 
@@ -54,7 +55,7 @@ Sources: `_layouts/default.html`, `index.html` (homepage CSS under `.home`), `lo
 
 These are the problems and gaps that should be settled before any visual work is committed. Contrast figures come from `scripts/brand_contrast.py` (WCAG 2.x, sRGB relative luminance).
 
-1. **The palette is applied on this branch, not live.** `origin/main` `3c7fe6c` still deploys the warm paper look (`#f7f4ee` / `#1d1c1a` / `#1f5c55`). `feat/cyberpunk-theme` applies the approved tokens site-wide and updates `AGENTS.md` to point here. Going live needs Jason's yes to push and merge.
+1. **The palette is applied on this branch, not live.** `origin/main` `ac4d80f` (same tree as `develop` `f113051`) still deploys the warm paper look (`#f7f4ee` / `#1d1c1a` / `#1f5c55`). `feat/cyberpunk-theme` applies the approved tokens site-wide and updates `AGENTS.md` to point here. Going live needs Jason's yes to push and merge.
 
 2. **Footer text on the dark look fails contrast.** At `e5d16b2`, footer links and the legal line use `rgba(148,163,184,.5)`. Composited on `#1e2024` that is `#59626e`, **2.64:1**, which fails normal and large AA. When the approved palette is applied, footer text must be full-opacity muted (`#94a3b8`, 6.36:1, AA) or text (`#e2e8f0`, 13.23:1, AAA) — never 50% muted. **Resolved on this branch:** the footer is full-opacity `--muted`, 6.36:1.
 
@@ -94,11 +95,11 @@ The typographic discipline of the `develop` refresh is the recommended way to ke
 
 ## e5d16b2 vs the paper look (develop f113051)
 
-`e5d16b2` is the pre-refresh dark snapshot: the last `main` commit that still had the charcoal / cyan / violet look, immediately before the homepage-refresh merge. It is not current `main`. The paper refresh landed in `develop` `ce5647d` (the refresh, the generated paper OG card, and the Discord/team removals); current `origin/main` `3c7fe6c` has that same tree and deploys the paper palette. The base for this branch is `develop` `f113051`, which has the same styles as `ce5647d` plus a `/local/` copy change. No CSS left the HTML files; there was never an `assets/css` sheet to diff. `scripts/make_og_image.py` exists on the current paper tree, not at `e5d16b2`.
+`e5d16b2` is the pre-refresh dark snapshot: the last `main` commit that still had the charcoal / cyan / violet look, immediately before the homepage-refresh merge. It is not current `main`. The paper refresh landed in `develop` `ce5647d` (the refresh, the generated paper OG card, and the Discord/team removals); `main` first deployed it at `3c7fe6c`. The base for this branch is `develop` `f113051`, which has the same styles as `ce5647d` plus a `/local/` copy change; current `origin/main` `ac4d80f` has the same tree as `f113051` and deploys the paper palette. No CSS left the HTML files; there was never an `assets/css` sheet to diff. `scripts/make_og_image.py` exists on the current paper tree, not at `e5d16b2`.
 
 ### Palette, type, and effects
 
-| | `e5d16b2` (pre-refresh dark snapshot) | `develop` `f113051` (warm paper; same styles as `ce5647d` / `origin/main` `3c7fe6c`, live) |
+| | `e5d16b2` (pre-refresh dark snapshot) | `develop` `f113051` (warm paper; same styles as `ce5647d`; live on `origin/main` `ac4d80f`) |
 | --- | --- | --- |
 | Page background | `#1e2024` (`--bg`) | `#f7f4ee` (`--paper`, aliased as `--bg`) |
 | Raised band | `#262930` (`--bg2`), `#2e3138` (`--bg3`) | `#eee8dc` (`--paper2`, aliased as `--bg2` / `--bg3`) |
@@ -126,7 +127,7 @@ The typographic discipline of the `develop` refresh is the recommended way to ke
 
 Full tables, including every realistic pairing the script knows about, are in [Contrast reports](#contrast-reports). Headline results:
 
-| Pairing | `e5d16b2` (pre-refresh snapshot) | `develop` `f113051` (paper; live on `origin/main` `3c7fe6c`) |
+| Pairing | `e5d16b2` (pre-refresh snapshot) | `develop` `f113051` (paper; live on `origin/main` `ac4d80f`) |
 | --- | --- | --- |
 | Body on page | `#e2e8f0` on `#1e2024` — **13.23:1 AAA** | `#1d1c1a` on `#f7f4ee` — **15.51:1 AAA** |
 | Muted on page | `#94a3b8` on `#1e2024` — **6.36:1 AA**, not AAA | `#5c574f` on `#f7f4ee` — **6.53:1 AA**, not AAA |
@@ -155,7 +156,7 @@ Each item leads with the accessibility or performance risk, then the reason. Ite
 
 ### Keep from `develop`
 
-- **Source Serif 4 for headings, the wordmark, and a few typographic moments** (service numerals, research titles, the contact email). Accessibility: no issue at 600 on charcoal or on paper, provided the text color is `--text` / `#e2e8f0` (not cyan for long headlines). Performance / privacy: **do not keep the Google Fonts request.** Self-host the same 400 / italic 400 / 600 files. This is the main craft difference from a generic dark-theme template, which almost always uses a system or Inter-like sans for everything.
+- **Source Serif 4 for headings, the wordmark, and a few typographic moments** (service numerals, research titles, the contact email). Accessibility: no issue at 600 on charcoal or on paper, provided the text color is `--text` / `#e2e8f0` (not cyan for long headlines). Performance / privacy: **do not keep the Google Fonts request.** Self-host roman 400–600 only (applied on this branch; serif italic is intentionally not loaded). This is the main craft difference from a generic dark-theme template, which almost always uses a system or Inter-like sans for everything.
 
 - **The homepage structure: numbered list for services, two-column text list for repos, no icon cards, no hover-lift, no scroll fade-in.** Accessibility: opacity-0-until-JS fade-ins on `e5d16b2` are a real risk (content can stay invisible if JS fails; there is no `prefers-reduced-motion` guard). Performance: dropping `backdrop-filter` and hover transforms is cheaper on mobile. Visually, this is what stops the dark look from turning back into a card grid.
 
@@ -251,7 +252,7 @@ Unapproved historical pairings, recorded only so they are not mistaken for brand
 
 **`develop` `f113051` (paper look):**
 
-- Headings and selected moments: `'Source Serif 4', Charter, 'Iowan Old Style', Georgia, serif` (`--serif`). Weights in CSS: 600 on `h1,h2,h3` and the nav wordmark; research articles also ask for 700, which is **not** loaded. Italic is loaded only at 400; research excerpts use `font-style: italic`.
+- Headings and selected moments: `'Source Serif 4', Charter, 'Iowan Old Style', Georgia, serif` (`--serif`). Weights in CSS: 600 on `h1,h2,h3` and the nav wordmark; research articles also ask for 700, which is **not** loaded. Italic is loaded only at 400; research excerpts use `font-style: italic`. On this branch serif italic is not loaded, and excerpts and blockquotes are set in roman.
 - Body, nav links, footer, buttons: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif` (`--font`).
 - Repo names: `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`.
 
@@ -273,7 +274,7 @@ On `develop`, `_layouts/default.html` has:
 
 That is a third-party request on every page: privacy (Google sees the visitor) and performance (two extra connections plus a render-blocking stylesheet). `display=swap` avoids invisible text but allows a flash of the fallback serif (Charter / Georgia). `e5d16b2` loaded no webfonts.
 
-**Applied on this branch:** Source Serif 4 is self-hosted as `assets/fonts/source-serif-4-latin-var.woff2` (122 KB), the unmodified latin variable file (wght and opsz axes) as distributed under the SIL Open Font License; the license is `assets/fonts/OFL.txt`. One `@font-face` in `_layouts/default.html` declares `font-weight: 400 600`, `font-display: swap`, and the latin `unicode-range`, and the file is preloaded. The file is not subset or instanced, so the Reserved Font Name clause does not come into play. Serif italic was not used anywhere, so it is not loaded. The Google Fonts links and preconnects are gone.
+**Applied on this branch:** Source Serif 4 is self-hosted as `assets/fonts/source-serif-4-latin-var.woff2` (122 KB), the unmodified latin variable file (wght and opsz axes) as distributed under the SIL Open Font License; the license is `assets/fonts/OFL.txt`. One `@font-face` in `_layouts/default.html` declares `font-weight: 400 600`, `font-display: swap`, and the latin `unicode-range`, and the file is preloaded. The file is not subset or instanced, so the Reserved Font Name clause does not come into play. Serif italic is intentionally not loaded. Research excerpts and article blockquotes are set in roman (`font-style: normal`) and stay distinct through muted color, size, and, for blockquotes, the cyan bar on `--bg2`. No serif element is set in italic. The brand tests fail on any `font-style: italic` in the live CSS, so no faux italic can come back. Inline `<em>` in body copy is the system sans and uses its real italic. The Google Fonts links and preconnects are gone.
 
 ### Scale, as used on `develop` (keep)
 
@@ -536,7 +537,7 @@ Generated by `python3 scripts/brand_contrast.py --markdown`. The `live` tables a
 | `#254b56` `cyan-20` | `#262930` `bg2` | 1.54:1 | FAIL | community CTA box border |
 | `#22d3ee` `cyan` | `#1e2024` `bg` | 9.03:1 | pass | cyan used as a 1px focus/border against the page |
 
-### paper (develop f113051; same styles as ce5647d = origin/main 3c7fe6c; superseded on this branch)
+### paper (develop f113051 = origin/main ac4d80f; same styles as ce5647d; superseded on this branch)
 
 | Token | Hex | Role |
 | --- | --- | --- |

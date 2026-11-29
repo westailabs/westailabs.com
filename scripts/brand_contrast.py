@@ -18,9 +18,10 @@ Palettes
            merge). Source: `_layouts/default.html` :root and
            `local/index.html` `.lp` overrides at that commit.
   paper    Post-refresh warm paper look, introduced in develop ce5647d
-           (origin/main 3c7fe6c has the same tree, so this is what main
-           deploys until the theme branch is merged). Styles are unchanged
-           at the branch base, develop f113051. Historical on this
+           (first deployed by main at 3c7fe6c). Styles are unchanged at
+           the branch base, develop f113051; origin/main ac4d80f has the
+           same tree as f113051, so this is what main deploys until the
+           theme branch is merged. Historical on this
            branch; kept for comparison.
 
 Usage
@@ -213,7 +214,7 @@ PALETTES: dict[str, dict] = {
         ],
     },
     "paper": {
-        "label": "paper (develop f113051; same styles as ce5647d = origin/main 3c7fe6c; superseded on this branch)",
+        "label": "paper (develop f113051 = origin/main ac4d80f; same styles as ce5647d; superseded on this branch)",
         "colors": [
             ("paper", DEV_PAPER, "background", "Page, nav, and default bands. :root --paper / --bg. OG card background."),
             ("paper2", DEV_PAPER2, "background", "How-I-work band, local contact band, research tags. :root --paper2 / --bg2 / --bg3."),
