@@ -27,6 +27,7 @@ exclude:
   - Gemfile.lock
   - "*.sh"
   - scripts
+  - docs
 
 # Collections
 collections:
