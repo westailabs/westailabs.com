@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Generate assets/og-image.png, the 1200x630 social share card.
 
-A plain branded card in the site palette, not a page screenshot, so it
+A plain branded card in the site palette (charcoal, light text, one cyan accent), not a page screenshot, so it
 doesn't go stale when the homepage changes. Re-run after changing the
 copy or palette below:
 
     python3 scripts/make_og_image.py            # writes assets/og-image.png
     python3 scripts/make_og_image.py out.png    # writes somewhere else
 
-Needs Pillow. Fonts are looked up by name with fc-match, trying Source
-Serif (the site's heading face) first and falling back to other serifs,
-then DejaVu Serif, then Pillow's built-in font.
+Needs Pillow. Uses the self-hosted Source Serif 4 variable font in
+assets/fonts/ first (the site's heading face). If that can't be loaded,
+fonts are looked up by name with fc-match, trying installed Source Serif
+first and falling back to other serifs, then DejaVu Serif, then Pillow's
+built-in font.
 """
 from __future__ import annotations
 
@@ -21,10 +23,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 # Palette and copy: keep in sync with :root in _layouts/default.html and the homepage hero.
-PAPER = "#f7f4ee"
-INK = "#1d1c1a"
-MUTED = "#5c574f"
-ACCENT = "#1f5c55"
+# Flat colors only: no gradients, no glow, no stock imagery.
+BG = "#1e2024"
+TEXT = "#e2e8f0"
+MUTED = "#94a3b8"
+ACCENT = "#22d3ee"
+RULE = "#6a7483"
 WORDMARK = "West AI Labs"
 LINE = "I build AI systems that run where your data lives."
 PLACE = "Springfield, Missouri"
@@ -42,7 +46,24 @@ REGULAR = ["Source Serif 4:regular", "Source Serif Pro:regular", "IBM Plex Serif
            "Noto Serif:regular", "DejaVu Serif:book"]
 
 
+SITE_FONT = REPO / "assets" / "fonts" / "source-serif-4-latin-var.woff2"
+
+
+def site_font(weight: int, size: int) -> ImageFont.FreeTypeFont | None:
+    """The self-hosted Source Serif 4 variable font, at a weight and optical size."""
+    try:
+        font = ImageFont.truetype(str(SITE_FONT), size)
+        font.set_variation_by_axes([weight, min(max(size, 8), 60)])
+        return font
+    except (OSError, ValueError, AttributeError):
+        return None  # no file, or a FreeType build without woff2 / variation support
+
+
 def find_font(patterns: list[str], size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    weight = 600 if "semibold" in patterns[0] else 400
+    font = site_font(weight, size)
+    if font is not None:
+        return font
     for pat in patterns:
         family = pat.split(":")[0].lower()
         try:
@@ -76,28 +97,28 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, font, width: int) -> list[str]:
 
 
 def main(out: Path) -> None:
-    img = Image.new("RGB", (W, H), PAPER)
+    img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
 
     mark = find_font(SEMIBOLD, 44)
     head = find_font(SEMIBOLD, 66)
     small = find_font(REGULAR, 28)
 
-    # Wordmark, then the thin teal rule.
+    # Wordmark, then the thin cyan rule.
     y = MARGIN
-    d.text((MARGIN, y), WORDMARK, font=mark, fill=INK)
+    d.text((MARGIN, y), WORDMARK, font=mark, fill=TEXT)
     y += 44 + 34
     d.rectangle([MARGIN, y, MARGIN + 120, y + 3], fill=ACCENT)
 
     # Headline, wrapped to the content width.
     y += 3 + 52
     for line in wrap(d, LINE, head, W - 2 * MARGIN):
-        d.text((MARGIN, y), line, font=head, fill=INK)
+        d.text((MARGIN, y), line, font=head, fill=TEXT)
         y += int(66 * 1.18)
 
     # Footer row: place on the left, domain on the right, above a hairline.
     base = H - MARGIN
-    d.line([MARGIN, base - 50, W - MARGIN, base - 50], fill="#dcd3c3", width=1)
+    d.line([MARGIN, base - 50, W - MARGIN, base - 50], fill=RULE, width=1)
     d.text((MARGIN, base - 28), PLACE, font=small, fill=MUTED)
     dw = d.textlength(DOMAIN, font=small)
     d.text((W - MARGIN - dw, base - 28), DOMAIN, font=small, fill=ACCENT)

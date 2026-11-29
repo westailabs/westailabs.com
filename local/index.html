@@ -10,45 +10,52 @@ permalink: /local/
 ---
 
 <style>
-.lp{--panel:#fffdf9;--line:#dcd3c3;--muted2:#5c574f;font-size:18px;line-height:1.6;padding-top:64px}
+/* /local/ page. Palette tokens come from :root in _layouts/default.html; no page-level colors. */
+.lp{font-size:18px;line-height:1.6;padding-top:64px}
 .lp p{margin:0 0 1rem}
-.lp a{color:var(--cyan)}
-.lp .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.lp a{color:var(--accent)}
+.lp a:hover{color:var(--text)}
+.lp .wrap{max-width:calc(var(--wrap) + 44px);margin:0 auto;padding:0 22px}
 .lp .lp-hero{padding:72px 0 56px}
-.lp .eyebrow{color:var(--violet);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:1.2px;margin:0 0 12px}
+.lp .eyebrow{color:var(--accent);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 12px}
 .lp h1{font-size:clamp(32px,5.4vw,52px);line-height:1.12;margin:0 0 18px}
-.lp h1 em{font-style:normal;color:var(--cyan)}
-.lp .lede{font-size:clamp(18px,2.4vw,22px);color:var(--muted2);max-width:720px;margin:0 0 30px}
-.lp .lp-btn{display:inline-block;background:var(--cyan);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:4px;margin:0 10px 10px 0}
-.lp .lp-btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
+.lp h1 em{font-style:normal;color:var(--accent)}
+.lp .lede{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:720px;margin:0 0 30px}
+.lp .lp-btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:14px 22px;border:1px solid var(--accent);border-radius:var(--radius);margin:0 10px 10px 0}
+.lp .lp-btn:hover{background:var(--text);border-color:var(--text);color:var(--on-accent)}
+.lp .lp-btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+.lp .lp-btn.ghost:hover{background:transparent;color:var(--text);border-color:var(--text)}
 .lp section{padding:56px 0;border-top:1px solid var(--line)}
 .lp h2{font-size:clamp(26px,3.6vw,34px);line-height:1.2;margin:0 0 10px}
-.lp .sub{color:var(--muted2);margin:0 0 30px;max-width:720px}
-.lp .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.lp .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.lp .sub{color:var(--muted);margin:0 0 30px;max-width:720px}
+/* Job cards: numbered, no icons */
+.lp .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;counter-reset:job}
+.lp .card{counter-increment:job;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.lp .card::before{content:counter(job,decimal-leading-zero);display:block;font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
 .lp .card h3{margin:0 0 6px;font-size:20px}
-.lp .card p{margin:0;color:var(--muted2);font-size:17px}
-.lp .icon{font-size:26px;display:block;margin-bottom:8px}
+.lp .card p{margin:0;color:var(--muted);font-size:17px}
+/* Steps: serif numerals, like the homepage services list */
 .lp ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px}
-.lp ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 70px;position:relative}
-.lp ol.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lp ol.steps li{counter-increment:s;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 18px 70px;position:relative}
+.lp ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:22px;top:18px;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.4;color:var(--accent)}
 .lp ol.steps b{display:block;font-size:19px}
-.lp ol.steps span{color:var(--muted2);font-size:17px}
-.lp .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--cyan);border:1px solid var(--cyan);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+.lp ol.steps span{color:var(--muted);font-size:17px}
+.lp .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:var(--radius);padding:1px 8px;margin-left:6px;vertical-align:middle;letter-spacing:.04em}
 .lp ul.checks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .lp ul.checks li{padding-left:36px;position:relative}
-.lp ul.checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--cyan);font-weight:800;font-size:20px}
+.lp ul.checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800;font-size:20px}
 .lp ul.checks b{color:var(--text)}
 .lp .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .lp .about{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start}
-.lp .avatar{position:relative;overflow:hidden;width:120px;height:120px;border-radius:50%;background:var(--paper2);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:34px;font-weight:700;letter-spacing:1px}
+.lp .avatar{position:relative;overflow:hidden;width:120px;height:120px;border-radius:50%;background:var(--bg2);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text);font-family:var(--serif);font-size:34px;font-weight:600;letter-spacing:1px}
 /* Photo: once assets/images/jason-local.jpg is committed, re-add
    .lp .avatar::after{content:"";position:absolute;inset:0;background:url("/assets/images/jason-local.jpg") center/cover no-repeat} */
-.lp details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.lp details{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:12px}
 .lp summary{cursor:pointer;font-weight:600}
-.lp details p{color:var(--muted2);margin:10px 0 2px}
-.lp .contact{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:34px;text-align:center}
-.lp .email{display:block;margin-top:12px;color:var(--muted2);font-size:16px}
+.lp summary::marker{color:var(--accent)}
+.lp details p{color:var(--muted);margin:10px 0 2px}
+.lp .contact{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:34px;text-align:center}
+.lp .email{display:block;margin-top:12px;color:var(--muted);font-size:16px}
 @media (max-width:720px){
   .lp{font-size:17px}
   .lp .lp-hero{padding:48px 0 40px}
@@ -58,8 +65,6 @@ permalink: /local/
   .lp section{padding:44px 0}
   .lp .contact{padding:26px 18px}
 }
-.lp .lp-btn:hover{background:var(--violet);color:#fff}
-.lp .lp-btn.ghost:hover{background:transparent;color:var(--violet);border-color:var(--violet)}
 </style>
 
 <div class="lp">
@@ -76,12 +81,12 @@ permalink: /local/
     <h2>The jobs nobody wants, handled</h2>
     <p class="sub">I start with one job you're tired of doing, something that comes up often and is easy to check. Your helper drafts the work, and you approve it with a tap.</p>
     <div class="grid">
-      <div class="card"><span class="icon">📞</span><h3>Missed calls answered</h3><p>When you can't pick up, callers get a friendly text back, drafted for you to approve, so fewer slip through the cracks.</p></div>
-      <div class="card"><span class="icon">💵</span><h3>Unpaid invoices chased</h3><p>Polite, on-schedule follow-ups for overdue invoices, written in your voice. You see every one before it goes.</p></div>
-      <div class="card"><span class="icon">📅</span><h3>Appointment reminders</h3><p>Reminders are drafted ahead of each appointment and go out once you OK them, so fewer people forget.</p></div>
-      <div class="card"><span class="icon">⭐</span><h3>Review replies</h3><p>Online reviews get a thoughtful reply drafted in your voice, ready for you to approve.</p></div>
-      <div class="card"><span class="icon">☀️</span><h3>A morning brief</h3><p>One short page each morning: who called, what's due, what's overdue, and what needs you today.</p></div>
-      <div class="card"><span class="icon">📂</span><h3>Missing documents, rounded up</h3><p>For any office that waits on paperwork from clients: friendly reminders, drafted for your OK, so your team isn't stuck chasing it.</p></div>
+      <div class="card"><h3>Missed calls answered</h3><p>When you can't pick up, callers get a friendly text back, drafted for you to approve, so fewer slip through the cracks.</p></div>
+      <div class="card"><h3>Unpaid invoices chased</h3><p>Polite, on-schedule follow-ups for overdue invoices, written in your voice. You see every one before it goes.</p></div>
+      <div class="card"><h3>Appointment reminders</h3><p>Reminders are drafted ahead of each appointment and go out once you OK them, so fewer people forget.</p></div>
+      <div class="card"><h3>Review replies</h3><p>Online reviews get a thoughtful reply drafted in your voice, ready for you to approve.</p></div>
+      <div class="card"><h3>A morning brief</h3><p>One short page each morning: who called, what's due, what's overdue, and what needs you today.</p></div>
+      <div class="card"><h3>Missing documents, rounded up</h3><p>For any office that waits on paperwork from clients: friendly reminders, drafted for your OK, so your team isn't stuck chasing it.</p></div>
     </div>
   </div>
 </section>

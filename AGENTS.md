@@ -29,7 +29,9 @@ JEKYLL_ENV=production bundle exec jekyll build  # production build into _site/
 | `_layouts/` | `default`, `page`, and `research` layouts |
 | `_research/` | Research articles (collection, output at `/research/:title/`) |
 | `research/index.html` | Research listing page |
-| `assets/` | CSS, images, JS |
+| `assets/` | Images, fonts (`assets/fonts/`), og card |
+| `docs/` | Repo docs, including the brand guide (excluded from the build) |
+| `scripts/` | OG card generator and brand contrast checks (excluded from the build) |
 | `_config.yml` | Site config, collections, build excludes |
 | `CNAME` | Custom domain. Do not change |
 
@@ -37,7 +39,9 @@ JEKYLL_ENV=production bundle exec jekyll build  # production build into _site/
 
 - Plain English. Cut jargon, keep claims sourced, and link sources inline.
 - New research articles go in `_research/` with front matter (`title`, `date`, `description`), and get a `CHANGELOG.md` entry.
-- Preserve the color scheme (paper `#f7f4ee`, ink `#1d1c1a`, one accent `#1f5c55`; defined in `_layouts/default.html`), the analytics tag, and the mobile menu. No gradient text, glow, or emoji icon grids.
+- Visual identity follows [`docs/BRAND.md`](docs/BRAND.md): charcoal `#1e2024` / `#262930`, text `#e2e8f0`, muted `#94a3b8`, one cyan accent `#22d3ee`, defined once in `:root` in `_layouts/default.html`. Pages use the tokens, never hardcoded colors. No violet, gradient text, glow, blur/glass nav, fade-in or hover-lift effects, or emoji icons. Keep the analytics tag and the mobile menu.
+- After any color or style change, run `python3 scripts/test_brand_contrast.py` (contrast and brand-rule checks) and `python3 scripts/brand_contrast.py --markdown`. If colors change, update `scripts/make_og_image.py` and re-run it.
+- Source Serif 4 is self-hosted in `assets/fonts/` (SIL OFL, `assets/fonts/OFL.txt`). Do not add Google Fonts or other third-party font hosts.
 - GitHub Pages plugin whitelist only (currently `jekyll-seo-tag`).
 
 ## Git workflow
