@@ -10,7 +10,7 @@ permalink: /local/
 ---
 
 <style>
-.lp{--panel:#26292e;--line:#353941;--muted2:#a3b0c2;font-size:18px;line-height:1.6;padding-top:64px}
+.lp{--panel:#fffdf9;--line:#dcd3c3;--muted2:#5c574f;font-size:18px;line-height:1.6;padding-top:64px}
 .lp p{margin:0 0 1rem}
 .lp a{color:var(--cyan)}
 .lp .wrap{max-width:980px;margin:0 auto;padding:0 22px}
@@ -19,7 +19,7 @@ permalink: /local/
 .lp h1{font-size:clamp(32px,5.4vw,52px);line-height:1.12;margin:0 0 18px}
 .lp h1 em{font-style:normal;color:var(--cyan)}
 .lp .lede{font-size:clamp(18px,2.4vw,22px);color:var(--muted2);max-width:720px;margin:0 0 30px}
-.lp .lp-btn{display:inline-block;background:var(--cyan);color:#10232a;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:10px;margin:0 10px 10px 0}
+.lp .lp-btn{display:inline-block;background:var(--cyan);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:4px;margin:0 10px 10px 0}
 .lp .lp-btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
 .lp section{padding:56px 0;border-top:1px solid var(--line)}
 .lp h2{font-size:clamp(26px,3.6vw,34px);line-height:1.2;margin:0 0 10px}
@@ -31,7 +31,7 @@ permalink: /local/
 .lp .icon{font-size:26px;display:block;margin-bottom:8px}
 .lp ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px}
 .lp ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 70px;position:relative}
-.lp ol.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#1e2024;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lp ol.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .lp ol.steps b{display:block;font-size:19px}
 .lp ol.steps span{color:var(--muted2);font-size:17px}
 .lp .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--cyan);border:1px solid var(--cyan);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
@@ -41,13 +41,13 @@ permalink: /local/
 .lp ul.checks b{color:var(--text)}
 .lp .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .lp .about{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start}
-.lp .avatar{position:relative;overflow:hidden;width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(167,139,250,.22));border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:34px;font-weight:700;letter-spacing:1px}
+.lp .avatar{position:relative;overflow:hidden;width:120px;height:120px;border-radius:50%;background:var(--paper2);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:34px;font-weight:700;letter-spacing:1px}
 /* Photo: once assets/images/jason-local.jpg is committed, re-add
    .lp .avatar::after{content:"";position:absolute;inset:0;background:url("/assets/images/jason-local.jpg") center/cover no-repeat} */
 .lp details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px}
 .lp summary{cursor:pointer;font-weight:600}
 .lp details p{color:var(--muted2);margin:10px 0 2px}
-.lp .contact{background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(167,139,250,.12));border:1px solid var(--line);border-radius:18px;padding:34px;text-align:center}
+.lp .contact{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:34px;text-align:center}
 .lp .email{display:block;margin-top:12px;color:var(--muted2);font-size:16px}
 @media (max-width:720px){
   .lp{font-size:17px}
@@ -58,7 +58,7 @@ permalink: /local/
   .lp section{padding:44px 0}
   .lp .contact{padding:26px 18px}
 }
-.lp .lp-btn:hover{background:var(--violet);color:#10232a}
+.lp .lp-btn:hover{background:var(--violet);color:#fff}
 .lp .lp-btn.ghost:hover{background:transparent;color:var(--violet);border-color:var(--violet)}
 </style>
 
