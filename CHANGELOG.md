@@ -40,6 +40,9 @@
 - "The Team" homepage section (Moto and Cael cards), its nav and footer links (`/#team`), and its CSS. `assets/moto-avatar.png`, `assets/cael-avatar.png`, and `assets/logo-dark.png` (the old nav logo) are now unreferenced but left in place.
 - The co-founder paragraph from the About section, and the "A family company" heading.
 
+### Added — research (`feat/where-ai-landed-2026`)
+- New research article: *Where AI Actually Landed: Grading Our March Forecast* (`_research/where-ai-landed-2026.md`, `/research/where-ai-landed-2026/`), a prediction-by-prediction scorecard of the March 11 forecast, misses included, with every figure linked to its source. The original article is unchanged.
+
 ## [Unreleased] — 2026-02-27
 
 ### Added
