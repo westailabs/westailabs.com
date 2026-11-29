@@ -3,20 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ page.title | default: "West AI Labs — AI Infrastructure That Ships" }}</title>
-<meta name="description" content="{{ page.description | default: site.description }}">
-<meta property="og:title" content="{{ page.og_title | default: "West AI Labs — AI Infrastructure That Ships" }}">
-<meta property="og:description" content="{{ page.og_description | default: "Private, production-ready AI systems behind the firewall. From consulting to deployment." }}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://westailabs.com">
-<meta property="og:image" content="https://westailabs.com/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://westailabs.com/assets/og-image.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{{ page.twitter_title | default: "West AI Labs — AI Infrastructure That Ships" }}">
-<meta name="twitter:description" content="{{ page.twitter_description | default: "Private, production-ready AI systems behind the firewall." }}">
+{% if page.url == "/" %}
+{% seo title=false %}
+<title>West AI Labs — AI Infrastructure That Ships</title>
+{% else %}
+{% seo %}
+{% endif %}
+{% feed_meta %}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FY6CCE6E37"></script>
 <script>
@@ -29,6 +22,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="preload" href="/assets/fonts/source-serif-4-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="shortcut icon" href="/favicon.ico">
 <style>
 /* Source Serif 4, self-hosted. Unmodified latin variable file (wght, opsz axes) from the
    SIL Open Font License release; see assets/fonts/OFL.txt. Only 400 and 600 are used. */
@@ -101,7 +95,7 @@ footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top
   <ul class="nav-links">
     <li><a href="/#services" onclick="this.closest('.nav-links').classList.remove('open')">Services</a></li>
     <li><a href="/local/" onclick="this.closest('.nav-links').classList.remove('open')">Local Businesses</a></li>
-    <li><a href="/#how-i-work" onclick="this.closest('.nav-links').classList.remove('open')">How I Work</a></li>
+    <li><a href="/#how-we-work" onclick="this.closest('.nav-links').classList.remove('open')">How We Work</a></li>
     <li><a href="/#opensource" onclick="this.closest('.nav-links').classList.remove('open')">Open Source</a></li>
     <li><a href="/research/" onclick="this.closest('.nav-links').classList.remove('open')">Research</a></li>
     <li><a href="/#about" onclick="this.closest('.nav-links').classList.remove('open')">About</a></li>
@@ -120,11 +114,11 @@ footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top
     <div class="footer-links">
       <a href="/#services">Services</a>
       <a href="/local/">Local Businesses</a>
-      <a href="/#how-i-work">How I Work</a>
+      <a href="/#how-we-work">How We Work</a>
       <a href="/#opensource">Open Source</a>
       <a href="/research/">Research</a>
       <a href="/#about">About</a>
-      <a href="mailto:jason@westailabs.com">jason@westailabs.com</a>
+      <a href="mailto:info@westailabs.com">info@westailabs.com</a>
       <a href="https://github.com/westailabs" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="footer-legal">© 2026 West AI Labs LLC. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. Code <a href="https://github.com/westailabs/westailabs.com/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</div>

@@ -383,7 +383,7 @@ Recommendation, not yet decided: develop spacing and 4 px radii, on the approved
 
 - Slot: `assets/og-image.png`. Referenced from `_layouts/default.html` as `og:image` and `twitter:image`.
 - Dimensions: **1200×630** (`og:image:width` / `og:image:height` are already set).
-- On `develop`: a generated paper card — serif wordmark "West AI Labs", a 120×3 px teal rule, the hero line "I build AI systems that run where your data lives.", "Springfield, Missouri" on the left, `westailabs.com` on the right, a `#dcd3c3` hairline above the footer row. Colors are hardcoded at the top of `scripts/make_og_image.py` and must stay in sync with `:root`. Margin 90 px. Type is Source Serif (semibold 44 / 66, regular 28) via `fc-match`, falling back to other serifs, then DejaVu Serif, then Pillow's default.
+- On `develop`: a generated paper card — serif wordmark "West AI Labs", a 120×3 px teal rule, the hero line "Bringing AI to Ozarks businesses, on your terms.", "Springfield, Missouri" on the left, `westailabs.com` on the right, a `#dcd3c3` hairline above the footer row. Colors are hardcoded at the top of `scripts/make_og_image.py` and must stay in sync with `:root`. Margin 90 px. Type is Source Serif (semibold 44 / 66, regular 28) via `fc-match`, falling back to other serifs, then DejaVu Serif, then Pillow's default.
 - On `e5d16b2`: a screenshot of the dark homepage, including a stale "The Team" nav item. Do not go back to screenshots.
 
 Regenerate the current (paper) card:
@@ -405,7 +405,7 @@ Needs Pillow, and fontconfig (`fc-match`) plus a Source Serif 4 install for the 
 
 Copy voice is owned by the writing lead. Visual work should not freelance a new tone.
 
-What the current homepage already does, and should keep: first person ("I build…"), short sentences, concrete claims, no slogan stacking. "I build AI systems that run where your data lives." is the line to hold, not "AI Infrastructure That Ships" as a gradient punchline.
+What the current homepage already does, and should keep: company voice ("we" / "West AI Labs" when speaking for the company), short sentences, concrete claims, no slogan stacking. "I" stays on Jason's LinkedIn and X. "Bringing AI to Ozarks businesses, on your terms." is the line to hold, not "AI Infrastructure That Ships" as a gradient punchline.
 
 A few voice don'ts that also show up as visual don'ts: no "mission-critical," "next-gen," "powered by AI," "revolutionize," "cutting-edge," "leverage," "seamless," or "disrupt." No exclamation-heavy CTAs. No filler that could be anyone's AI consultancy.
 
@@ -426,7 +426,7 @@ The goal is human and specific. A dark page with cyan is not automatically gener
 - Set headlines in Source Serif 4 at 600, body in the system sans, repo names in mono. Let the serif do the work a glow would have done.
 - Use the pointed W mark (once it is a real, cropped vector) with a typeset wordmark and real clear space.
 - Structure pages typographically: numbered lists, hairlines, grids that come from type, not from cards that float.
-- Write in the first person, plainly, with the writing lead.
+- Write in company voice ("we" for West AI Labs), plainly, with the writing lead. First person stays on Jason's LinkedIn and X.
 - Generate social cards from the live palette and a few lines of type.
 - If a texture is ever added, keep it barely there and decorative.
 
