@@ -15,11 +15,95 @@ description: "West AI Labs builds private, production-ready AI systems behind th
 .home .intro{color:var(--muted);font-size:1.1rem;max-width:640px;margin-bottom:2.5rem}
 .home p{margin-bottom:1rem}
 
-/* Hero */
-.home .hero{padding:6.5rem 1.5rem 5rem}
+/* Hero. Layer order (back to front): charcoal fallback, the server-room
+   still, a solid semi-transparent charcoal scrim (not a gradient), a faint
+   grid and scanlines, the decorative readout, then the type. The still is
+   cover-sized and right-anchored so the racks sit on the right and the
+   darker void stays under the type. The scrim keeps contrast on the
+   lighter floor in the lower left. */
+.home .hero{
+  position:relative;
+  isolation:isolate;
+  padding:6.5rem 1.5rem 5rem;
+  background-color:var(--bg);
+  background-image:image-set(
+    url("/assets/hero/server-room-1600.avif") type("image/avif"),
+    url("/assets/hero/server-room-1600.webp") type("image/webp"),
+    url("/assets/hero/server-room-1600.jpg") type("image/jpeg")
+  );
+  background-size:cover;
+  background-position:right 18%;
+  background-repeat:no-repeat;
+}
+.home .hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:color-mix(in srgb,var(--bg) 50%,transparent);
+  pointer-events:none;
+  z-index:0;
+}
+.home .hero-texture{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.home .hero-texture::before,
+.home .hero-texture::after{
+  content:"";
+  position:absolute;
+  inset:0;
+}
+.home .hero-texture::before{
+  opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M40 0H0v40' fill='none' stroke='%2394a3b8' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:40px 40px;
+  background-repeat:repeat;
+}
+.home .hero-texture::after{
+  opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' viewBox='0 0 4 3'%3E%3Cpath d='M0 .5h4' fill='none' stroke='%2394a3b8' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:100% 3px;
+  background-repeat:repeat;
+}
+.home .hero-readout{
+  position:absolute;
+  right:1.75rem;
+  bottom:1.4rem;
+  margin:0;
+  font-family:var(--mono);
+  font-size:.75rem;
+  line-height:1.5;
+  color:var(--muted);
+  opacity:.82;
+  pointer-events:none;
+  z-index:2;
+  white-space:pre;
+  letter-spacing:.01em;
+}
+.home .hero-readout .prompt{color:var(--accent);opacity:.85}
+.home .hero-readout .cursor{
+  display:inline-block;
+  width:.55em;
+  height:.95em;
+  margin-left:.1em;
+  background:var(--accent);
+  vertical-align:-.12em;
+}
+.home .hero > .wrap{position:relative;z-index:2}
 .home .hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.1;letter-spacing:-.02em;max-width:820px;margin-bottom:1.5rem}
 .home .hero .lede{font-size:clamp(1.1rem,1.8vw,1.3rem);color:var(--muted);max-width:640px;margin-bottom:2.25rem}
 .home .actions{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:center}
+@media (max-width:800px) and (max-resolution:1.5dppx){
+  .home .hero{
+    background-image:image-set(
+      url("/assets/hero/server-room-800.avif") type("image/avif"),
+      url("/assets/hero/server-room-800.webp") type("image/webp"),
+      url("/assets/hero/server-room-800.jpg") type("image/jpeg")
+    );
+  }
+}
 .home .btn{display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;padding:.8rem 1.4rem;border:1px solid var(--accent);border-radius:var(--radius);font-weight:600;font-size:.95rem}
 .home .btn:hover{background:var(--text);border-color:var(--text);color:var(--on-accent)}
 .home .textlink{font-weight:600}
@@ -77,7 +161,9 @@ description: "West AI Labs builds private, production-ready AI systems behind th
 }
 @media(max-width:640px){
   .home section{padding:3.75rem 1.25rem}
-  .home .hero{padding:3.5rem 1.25rem 3.5rem}
+  .home .hero{padding:3.5rem 1.25rem 6rem;background-position:80% 18%}
+  .home .hero::before{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+  .home .hero-readout{right:1.25rem;bottom:1.35rem;font-size:.65rem}
   .home .posts li{grid-template-columns:1fr;gap:.2rem}
 }
 </style>
@@ -85,6 +171,9 @@ description: "West AI Labs builds private, production-ready AI systems behind th
 <div class="home">
 
 <section class="hero" id="hero">
+<div class="hero-texture" aria-hidden="true"></div>
+<pre class="hero-readout" aria-hidden="true"><span class="prompt">$</span> west-ai-labs --hero
+ready. <span class="cursor"></span></pre>
 <div class="wrap">
   <p class="kicker">West AI Labs &middot; Springfield, Missouri</p>
   <h1>Bringing AI to Ozarks businesses, on your terms.</h1>
