@@ -14,8 +14,9 @@ under the Creative Commons Attribution 4.0 International License. This covers:
 Source code (HTML templates, CSS, JavaScript, Jekyll configuration, and GitHub
 workflows) is licensed separately under the MIT License. See LICENSE.
 
-Not covered: the "West AI Labs" name and logos (assets/logo-*.png,
-assets/favicon-*.png) are trademarks of West AI Labs LLC and are not licensed
+Not covered: the "West AI Labs" name and logos (assets/brand/, assets/logo-*.png,
+assets/favicon-*.png, assets/icon-*.png, assets/mask-icon.svg, favicon.ico,
+favicon.svg, apple-touch-icon.png, _includes/brand-logo.svg) are trademarks of West AI Labs LLC and are not licensed
 under CC BY 4.0. Third-party material quoted or linked from articles remains
 under its own terms.
 
