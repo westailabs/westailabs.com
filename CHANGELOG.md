@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — company voice sweep (`feat/company-voice-hero`)
+- Public pages now use "we" / "West AI Labs" when speaking for the company (Jason West, 29 Nov 2026: "I" stays on LinkedIn and X). Nav and footer read "How We Work" and point at `#how-we-work`. Homepage About is third person; Contact says "email us". /local/ service copy uses "we"; the About Jason section is third person. Customer FAQ questions that use "I"/"my" for the reader are unchanged. Research articles had no company-voice first person to change.
+
 ### Changed — company voice hero (`feat/company-voice-hero`)
 - Homepage hero and first-person fixes (approved by Jason West, 29 Nov 2026): H1 is now "Bringing AI to Ozarks businesses, on your terms." The subhead describes West AI Labs setting up private, working AI for Springfield, Branson and the Ozarks. The primary button is "Book a free 30-minute look" (to `/local/#lp-contact`); the secondary link is "Larger organization? Book a systems review →" (to `#contact`). Services, How we work, and Open source kickers and copy shift from first person to company voice. The How we work section id stays `#how-i-work` because the nav and footer still link there. About and Contact are unchanged.
 
