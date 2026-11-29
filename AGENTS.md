@@ -37,7 +37,7 @@ JEKYLL_ENV=production bundle exec jekyll build  # production build into _site/
 
 - Plain English. Cut jargon, keep claims sourced, and link sources inline.
 - New research articles go in `_research/` with front matter (`title`, `date`, `description`), and get a `CHANGELOG.md` entry.
-- Preserve the color scheme (`#1e2024` / `#22d3ee` / `#a78bfa`), the analytics tag in `_config.yml`, and the mobile menu.
+- Preserve the color scheme (paper `#f7f4ee`, ink `#1d1c1a`, one accent `#1f5c55`; defined in `_layouts/default.html`), the analytics tag, and the mobile menu. No gradient text, glow, or emoji icon grids.
 - GitHub Pages plugin whitelist only (currently `jekyll-seo-tag`).
 
 ## Git workflow

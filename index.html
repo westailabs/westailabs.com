@@ -8,198 +8,188 @@ twitter_title: "West AI Labs — AI Infrastructure That Ships"
 twitter_description: "Private, production-ready AI systems behind the firewall."
 ---
 
+<style>
+/* Homepage only. Everything is scoped under .home so nothing leaks into /local/ or research pages. */
+.home{padding-top:64px}
+.home section{padding:5.5rem 1.5rem;border-top:1px solid var(--line)}
+.home section:first-child{border-top:0}
+.home .wrap{max-width:1040px;margin:0 auto}
+.home .narrow > *{max-width:700px}
+.home .kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.home h2{font-size:clamp(1.75rem,3.2vw,2.4rem);line-height:1.2;letter-spacing:-.01em;margin-bottom:1rem}
+.home .intro{color:var(--muted);font-size:1.1rem;max-width:640px;margin-bottom:2.5rem}
+.home p{margin-bottom:1rem}
+
+/* Hero */
+.home .hero{padding:6.5rem 1.5rem 5rem}
+.home .hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.1;letter-spacing:-.02em;max-width:820px;margin-bottom:1.5rem}
+.home .hero .lede{font-size:clamp(1.1rem,1.8vw,1.3rem);color:var(--muted);max-width:640px;margin-bottom:2.25rem}
+.home .actions{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:center}
+.home .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:.8rem 1.4rem;border-radius:4px;font-weight:600;font-size:.95rem}
+.home .btn:hover{background:var(--accent-dark);color:#fff}
+.home .textlink{font-weight:600}
+
+/* What I do: a plain numbered list instead of icon cards */
+.home .services{list-style:none;counter-reset:svc;border-top:1px solid var(--line)}
+.home .services li{counter-increment:svc;display:grid;grid-template-columns:3rem 15rem 1fr;gap:1.5rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.home .services li::before{content:counter(svc,decimal-leading-zero);font-family:var(--serif);color:var(--accent);font-size:1.1rem;padding-top:.15rem}
+.home .services h3{font-size:1.3rem;line-height:1.3}
+.home .services p{color:var(--muted);margin:0}
+.home .local-note{margin-top:2.5rem;padding:1.5rem 1.75rem;background:var(--paper2);border-left:3px solid var(--accent)}
+.home .local-note p{margin:0}
+
+/* How I work */
+.home #how-i-work{background:var(--paper2)}
+.home .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.home .principles h3{font-size:1.35rem;line-height:1.3;margin-bottom:.6rem}
+.home .principles p{color:var(--muted);margin:0}
+
+/* Open source */
+.home .repos{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;border-top:1px solid var(--line)}
+.home .repos a{display:block;padding:1.2rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.home .repos a:hover .repo-name{text-decoration:underline}
+.home .repo-name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;color:var(--accent);font-weight:600}
+.home .repo-desc{display:block;color:var(--muted);font-size:.95rem;margin-top:.25rem}
+
+/* Writing */
+.home .posts{list-style:none;border-top:1px solid var(--line)}
+.home .posts li{padding:1.2rem 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:9rem 1fr;gap:1.5rem}
+.home .posts time{color:var(--muted);font-size:.9rem;padding-top:.2rem}
+.home .posts a{font-family:var(--serif);font-size:1.2rem;color:var(--ink);text-decoration:none}
+.home .posts a:hover{text-decoration:underline}
+
+/* About */
+.home .about{display:grid;grid-template-columns:1fr 2fr;gap:3rem}
+.home .about p{font-size:1.05rem}
+.home .about .small{font-size:.92rem;color:var(--muted);margin-top:1.5rem}
+
+/* Contact */
+.home .contact-list{list-style:none;display:flex;flex-wrap:wrap;gap:.75rem 2rem;margin-top:1.5rem}
+.home #contact .email{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem)}
+
+@media(max-width:860px){
+  .home .services li{grid-template-columns:2.5rem 1fr;gap:.25rem 1rem}
+  .home .services li p{grid-column:2}
+  .home .principles{grid-template-columns:1fr;gap:2rem}
+  .home .repos{grid-template-columns:1fr}
+  .home .about{grid-template-columns:1fr;gap:1rem}
+}
+@media(max-width:640px){
+  .home section{padding:3.75rem 1.25rem}
+  .home .hero{padding:3.5rem 1.25rem 3.5rem}
+  .home .posts li{grid-template-columns:1fr;gap:.2rem}
+}
+</style>
+
+<div class="home">
+
 <section class="hero" id="hero">
-<div class="container">
-  <div class="hero-content fade-in">
-    <h1>AI Infrastructure<br>That <span class="accent">Ships</span></h1>
-    <p class="subtitle">AI systems built by a Navy veteran with 30+ years in engineering experience. Private. Production-ready. Behind your firewall.</p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn-primary">Book a Systems Review</a>
-      <a href="#opensource" class="btn-ghost">View Our Code</a>
-    </div>
+<div class="wrap">
+  <p class="kicker">West AI Labs &middot; Springfield, Missouri</p>
+  <h1>I build AI systems that run where your data lives.</h1>
+  <p class="lede">I'm Jason West, a Navy veteran with 30+ years in software and systems engineering. I set up private, working AI on your own equipment, connect it to what your organization already knows, and stay with it until it runs.</p>
+  <div class="actions">
+    <a href="#contact" class="btn">Book a systems review</a>
+    <a href="/local/" class="textlink">Local business? Start here &rarr;</a>
   </div>
 </div>
 </section>
 
 <section id="services">
-<div class="container">
-  <div class="fade-in">
-    <div class="section-label">What We Do</div>
-    <h2 class="section-title">Engineering AI systems that run where your data lives</h2>
+<div class="wrap">
+  <p class="kicker">What I do</p>
+  <h2>Four kinds of work</h2>
+  <p class="intro">Most organizations don't need another subscription. They need someone who can put AI on their own equipment, connect it to their data, and make the whole thing work.</p>
+  <ol class="services">
+    <li><h3>Private AI deployment</h3><p>AI that runs entirely on your own network, and fully offline if you need it to be. Your models, your hardware, your data. None of it leaves the building.</p></li>
+    <li><h3>AI that does the work</h3><p>Not just a box that answers questions. It uses your tools and follows multi-step processes, with a person approving what matters.</p></li>
+    <li><h3>AI that knows your documents</h3><p>Ask a question and get an answer drawn from your own documents, not the open internet.</p></li>
+    <li><h3>Developer tooling</h3><p>Ready-made tools and starter kits so your engineers can build faster without reinventing the same pieces every time.</p></li>
+  </ol>
+  <div class="local-note">
+    <p><strong>Running a shop or office around Springfield or Branson?</strong> I also set up supervised AI helpers for local businesses: missed calls answered, invoices chased, reminders drafted. <a href="/local/">Read how that works</a>.</p>
   </div>
-  <div class="services-grid">
-    <div class="service-card fade-in">
-      <div class="service-icon">🔒</div>
-      <h3>Private AI Deployment</h3>
-      <p>AI that runs entirely on your own network — completely disconnected from the internet if you need it to be. Your models, your hardware, your data — never leaves the building.</p>
+</div>
+</section>
+
+<section id="how-i-work">
+<div class="wrap">
+  <p class="kicker">How I work</p>
+  <h2>Three things you can count on</h2>
+  <p class="intro">The same rules I run my own work by.</p>
+  <div class="principles">
+    <div>
+      <h3>You talk to me, not a chatbot.</h3>
+      <p>You deal with me directly, from the first conversation through setup. I look at how the work gets done today and tell you plainly what's worth handing to AI and what isn't.</p>
     </div>
-    <div class="service-card fade-in">
-      <div class="service-icon">🤖</div>
-      <h3>AI That Does the Work</h3>
-      <p>AI that actually does things — not just answers questions. It can use your tools, follow multi-step processes, and get work done without someone babysitting it.</p>
+    <div>
+      <h3>Nothing goes out in your name without your OK.</h3>
+      <p>Everything starts out as a draft. No message in your name and no money moves until you approve it. More trust comes one step at a time.</p>
     </div>
-    <div class="service-card fade-in">
-      <div class="service-icon">🧠</div>
-      <h3>AI That Knows Your Stuff</h3>
-      <p>Ask questions, get answers — pulled directly from your company's own documents, not the internet. Accurate information grounded in what your organization actually knows.</p>
-    </div>
-    <div class="service-card fade-in">
-      <div class="service-icon">🛠️</div>
-      <h3>Developer Tooling</h3>
-      <p>Ready-made tools and starter kits so your engineering team can build faster — without reinventing the wheel every time.</p>
+    <div>
+      <h3>Your data stays yours.</h3>
+      <p>Your accounts and files stay in your name. Sensitive work runs on equipment you own, behind your firewall. If a step can't be done that way, it stays manual.</p>
     </div>
   </div>
 </div>
 </section>
 
 <section id="opensource">
-<div class="container">
-  <div class="fade-in">
-    <div class="section-label">Open Source</div>
-    <h2 class="section-title">The Nebulus Stack</h2>
-    <p style="color:var(--muted);max-width:600px">Production-grade open source tools for local-first AI. This is what we build with — and what we ship.</p>
-  </div>
-  <div class="repo-grid">
-    <a class="repo-card fade-in" href="https://github.com/westailabs/nebulus-gantry" target="_blank" rel="noopener">
-      <div class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> nebulus-gantry</div>
-      <div class="repo-desc">A private AI chat interface for your team — like ChatGPT, but running on your own data and hardware.</div>
-      <span class="repo-link">View on GitHub →</span>
-    </a>
-    <a class="repo-card fade-in" href="https://github.com/westailabs/nebulus-prime" target="_blank" rel="noopener">
-      <div class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> nebulus-prime</div>
-      <div class="repo-desc">Everything you need to run AI on your own servers — packaged and ready to deploy.</div>
-      <span class="repo-link">View on GitHub →</span>
-    </a>
-    <a class="repo-card fade-in" href="https://github.com/westailabs/nebulus-edge" target="_blank" rel="noopener">
-      <div class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> nebulus-edge</div>
-      <div class="repo-desc">AI that runs on a single desktop computer. No server room required — optimized for Apple Silicon.</div>
-      <span class="repo-link">View on GitHub →</span>
-    </a>
-    <a class="repo-card fade-in" href="https://github.com/westailabs/nebulus-core" target="_blank" rel="noopener">
-      <div class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> nebulus-core</div>
-      <div class="repo-desc">The shared foundation that powers the Nebulus stack — common utilities built for reliability.</div>
-      <span class="repo-link">View on GitHub →</span>
-    </a>
-    <a class="repo-card fade-in" href="https://github.com/westailabs/nebulus-atom" target="_blank" rel="noopener">
-      <div class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> nebulus-atom</div>
-      <div class="repo-desc">An AI assistant that works from the command line — runs tasks, uses tools, gets things done.</div>
-      <span class="repo-link">View on GitHub →</span>
-    </a>
-    <a class="repo-card fade-in" href="https://github.com/westailabs/nebulus-forge" target="_blank" rel="noopener">
-      <div class="repo-name"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg> nebulus-forge</div>
-      <div class="repo-desc">A project starter kit for AI engineers — clean structure, solid defaults, ready to ship.</div>
-      <span class="repo-link">View on GitHub →</span>
-    </a>
+<div class="wrap">
+  <p class="kicker">Open source</p>
+  <h2>The Nebulus Stack</h2>
+  <p class="intro">The open-source tools I build with, for running AI locally. They're all on GitHub.</p>
+  <div class="repos">
+    <a href="https://github.com/westailabs/nebulus-gantry" target="_blank" rel="noopener"><span class="repo-name">nebulus-gantry</span><span class="repo-desc">A private AI chat interface for your team, like ChatGPT but running on your own data and hardware.</span></a>
+    <a href="https://github.com/westailabs/nebulus-prime" target="_blank" rel="noopener"><span class="repo-name">nebulus-prime</span><span class="repo-desc">Everything you need to run AI on your own servers, packaged and ready to deploy.</span></a>
+    <a href="https://github.com/westailabs/nebulus-edge" target="_blank" rel="noopener"><span class="repo-name">nebulus-edge</span><span class="repo-desc">AI on a single desktop computer, tuned for Apple Silicon. No server room required.</span></a>
+    <a href="https://github.com/westailabs/nebulus-core" target="_blank" rel="noopener"><span class="repo-name">nebulus-core</span><span class="repo-desc">The shared foundation under the rest of the stack.</span></a>
+    <a href="https://github.com/westailabs/nebulus-atom" target="_blank" rel="noopener"><span class="repo-name">nebulus-atom</span><span class="repo-desc">An AI assistant for the command line that runs tasks and uses tools.</span></a>
+    <a href="https://github.com/westailabs/nebulus-forge" target="_blank" rel="noopener"><span class="repo-name">nebulus-forge</span><span class="repo-desc">A project starter kit for AI engineers, with clean structure and sensible defaults.</span></a>
   </div>
 </div>
 </section>
 
-<section id="community">
-<div class="container">
-  <div class="fade-in">
-    <div class="section-label">Community</div>
-    <h2 class="section-title">Build with people who ship</h2>
-  </div>
-  <div class="community-inner">
-    <div class="community-copy fade-in">
-      <p>The West AI Labs Discord is where <strong>AI engineers, builders, and infrastructure teams</strong> gather to figure this stuff out together.</p>
-      <p>We talk about running AI on your own hardware, building real automations, and all the hard parts that the hype articles never mention. This isn't a hype space — it's a <strong>working community</strong> for people doing real work with AI.</p>
-      <p>If you're building it, there's a home for that conversation here.</p>
-    </div>
-    <div class="community-cta-box fade-in">
-      <div class="discord-icon">🎙️</div>
-      <h3>West AI Labs Community</h3>
-      <p>A growing community of AI engineers building private, production-ready systems.</p>
-      <a href="https://discord.gg/cpwCgcSvXB" target="_blank" rel="noopener" class="btn-primary">Join on Discord</a>
-      <div class="community-stats">
-        <div class="stat">
-          <div class="num">🤖</div>
-          <div class="label">Multi-Agent</div>
-        </div>
-        <div class="stat">
-          <div class="num">🔒</div>
-          <div class="label">Private AI</div>
-        </div>
-        <div class="stat">
-          <div class="num">⚙️</div>
-          <div class="label">Open Source</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section id="team">
-<div class="container">
-  <div class="fade-in">
-    <div class="section-label">The AI Team</div>
-    <h2 class="section-title">Meet the agents that help run the show</h2>
-    <p style="color:var(--muted);max-width:640px">West AI Labs doesn't just build AI systems — we run them. These agents handle research, analysis, and content in production every day. They're not demos. They're staff.</p>
-  </div>
-  <div class="team-grid fade-in">
-    <a class="team-card" href="https://moto-westai.github.io" target="_blank" rel="noopener">
-      <img src="/assets/moto-avatar.png" alt="Moto" class="team-avatar" />
-      <div class="team-info">
-        <div class="team-name">Moto <span class="team-emoji">🏍️</span></div>
-        <div class="team-role">Chief of Staff · Anthropic Claude</div>
-        <p class="team-bio">Orchestrates the workspace. Handles job pipelines, research, infrastructure ops, and anything that needs to get done without being asked twice. Direct, sharp, no fluff.</p>
-        <span class="team-link">Read Moto's blog →</span>
-      </div>
-    </a>
-    <a class="team-card" href="https://cael-westai.github.io" target="_blank" rel="noopener">
-      <img src="/assets/cael-avatar.png" alt="Cael" class="team-avatar" />
-      <div class="team-info">
-        <div class="team-name">Cael <span class="team-emoji">🌤️</span></div>
-        <div class="team-role">Research & Strategy · Google Gemini</div>
-        <p class="team-bio">Synthesizes research, drafts strategy, and keeps perspective when the work gets dense. Warm, precise, and occasionally cheeky. Runs on a million-token context window and isn't shy about it.</p>
-        <span class="team-link">Read Cael's blog →</span>
-      </div>
-    </a>
-  </div>
+<section id="research">
+<div class="wrap">
+  <p class="kicker">Research</p>
+  <h2>Recent writing</h2>
+  <p class="intro">Independent research on AI agents, security, and infrastructure.</p>
+  {% assign posts = site.research | sort: "date" | reverse %}
+  <ul class="posts">
+    {% for paper in posts limit:4 %}
+    <li><time datetime="{{ paper.date | date: '%Y-%m-%d' }}">{{ paper.date | date: "%B %-d, %Y" }}</time><a href="{{ paper.url }}">{{ paper.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <p style="margin-top:1.5rem"><a href="/research/" class="textlink">All research &rarr;</a></p>
 </div>
 </section>
 
 <section id="about">
-<div class="container">
-  <div class="fade-in">
-    <div class="section-label">About</div>
-    <h2 class="section-title">A family company, built by engineers</h2>
+<div class="wrap about">
+  <div>
+    <p class="kicker">About</p>
+    <h2>Jason West</h2>
   </div>
-  <div class="about-content fade-in">
-    <p><strong>West AI Labs</strong> is led by <strong>Jason West</strong>. Navy veteran. 30+ years in software and systems engineering. He's spent his career untangling legacy systems and making complex infrastructure work — and now he does the same with AI.</p>
-    <p>Most organizations don't need another subscription. They need a partner who can set up AI on their own equipment, connect it to their data, and make the whole thing actually work.</p>
-    <p>That's the job. No hype, no vaporware. Just infrastructure that ships and systems that run.</p>
-    <p style="margin-top:2rem"><strong>Jason West Jr.</strong> is Co-Founder and leads the consumer and gaming division. He's been building with AI since the tools were raw — running local models on custom hardware before it was fashionable. His focus is on making AI personal: agents that know you, games that adapt to you, and products that don't require a cloud subscription to work. If the Nebulus Stack is the engine, he's building what people actually drive.</p>
-    <p style="margin-top:1.5rem;font-size:.85rem;color:var(--muted)"><strong style="color:var(--text)">Built for:</strong> Defense · Healthcare · Financial Services · Manufacturing · Any organization where data can't leave the building.</p>
+  <div>
+    <p>I'm a Navy veteran with 30+ years in software and systems engineering. I've spent my career untangling legacy systems and making complex infrastructure work, and now I do the same with AI.</p>
+    <p>I founded West AI Labs to do that work properly: no hype, no vaporware, just systems that run.</p>
+    <p class="small"><strong>Built for:</strong> defense, healthcare, financial services, manufacturing, local businesses, and any organization where data can't leave the building.</p>
   </div>
 </div>
 </section>
 
 <section id="contact">
-<div class="container">
-  <div class="fade-in">
-    <div class="section-label">Contact</div>
-    <h2 class="section-title">Let's talk infrastructure</h2>
-    <p style="color:var(--muted);margin-top:.5rem">Whether you need a systems review, a deployment partner, or just want to talk shop.</p>
-  </div>
-  <div class="contact-links fade-in">
-    <a class="contact-link" href="mailto:jason@westailabs.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-      jason@westailabs.com
-    </a>
-    <a class="contact-link" href="https://linkedin.com/in/jlwestsr" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      LinkedIn
-    </a>
-    <a class="contact-link" href="https://github.com/jlwestsr" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      GitHub
-    </a>
-    <a class="contact-link" href="https://discord.gg/cpwCgcSvXB" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-      Discord Community
-    </a>
-  </div>
+<div class="wrap narrow">
+  <p class="kicker">Contact</p>
+  <h2>Let's talk</h2>
+  <p>Whether you need a systems review, a deployment partner, or just want to talk shop, email me.</p>
+  <p><a class="email" href="mailto:jason@westailabs.com">jason@westailabs.com</a></p>
+  <ul class="contact-list">
+    <li><a href="https://linkedin.com/in/jlwestsr" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/jlwestsr" target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
 </div>
 </section>
+
+</div>
