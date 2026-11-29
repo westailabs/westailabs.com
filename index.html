@@ -149,7 +149,6 @@ description: "West AI Labs builds private, production-ready AI systems behind th
 .home .about .small{font-size:.92rem;color:var(--muted);margin-top:1.5rem}
 
 /* Contact */
-.home .contact-list{list-style:none;display:flex;flex-wrap:wrap;gap:.75rem 2rem;margin-top:1.5rem}
 .home #contact .email{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem)}
 
 @media(max-width:860px){
@@ -284,11 +283,7 @@ ready. <span class="cursor"></span></pre>
   <h2>Contact us</h2>
   <p>Whether you need a systems review, a deployment partner, or just want to talk shop, email us.</p>
   <p><a class="email" href="mailto:{{ site.data.social.email }}">{{ site.data.social.email }}</a></p>
-  <ul class="contact-list">
-    {% for link in site.data.social.company %}
-    <li><a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}">{{ link.name }}</a></li>
-    {% endfor %}
-  </ul>
+  {% include social-links.html links=site.data.social.company %}
 </div>
 </section>
 
