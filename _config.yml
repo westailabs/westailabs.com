@@ -9,8 +9,8 @@ lang: en
 # Google Analytics
 google_analytics: "G-FY6CCE6E37"
 
-# Default share image (jekyll-seo-tag)
-logo: /assets/logo-dark.png
+# Organization logo for jekyll-seo-tag structured data (square app icon, stencil W mark)
+logo: /assets/icon-512.png
 
 # Plugins (GitHub Pages whitelist)
 plugins:
