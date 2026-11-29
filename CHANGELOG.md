@@ -3,7 +3,7 @@
 ## [Unreleased] — 2026-11-29
 
 ### Added — About Jason social links (`feat/about-jason-social-links`)
-- The homepage About section and the /local/ "About Jason" bio now include a small social-links list with Jason West's LinkedIn profile (`https://linkedin.com/in/jlwestsr`). Links open in a new tab with `rel="noopener"` and an accessible name ("Jason West on LinkedIn"). The list is driven by `_data/social.yml` and `_includes/social-links.html`, so another profile can be added later without changing the markup. Contact still has its existing LinkedIn and GitHub text links.
+- The homepage About section and the /local/ "About Jason" bio now include a small social-links list with Jason West's LinkedIn profile (`https://linkedin.com/in/jlwestsr`). Links open in a new tab with `rel="noopener"` and an accessible name ("Jason West on LinkedIn"). The list is driven by `_data/social.yml` and `_includes/social-links.html`, so another profile can be added later without changing the markup. The Contact section's plain LinkedIn and GitHub text links now point at the company page (`https://www.linkedin.com/company/west-ai-labs`) and the organization GitHub (`https://github.com/westailabs`), not the personal profiles.
 
 ### Added — brand logo (`feat/brand-logo`) and homepage hero background (`feat/hero-background`)
 - The approved stencil W_ logo (Jason West, 29 Nov 2026): the nav shows the horizontal lockup as an inline SVG (`_includes/brand-logo.svg`, 30 px tall, fills mapped to `--text` / `--muted` / `--accent`, link named "West AI Labs home") instead of the serif text wordmark. Static; the cursor does not blink in the nav. The footer stays text.
