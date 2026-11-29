@@ -2,6 +2,10 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Added — research (`feat/article-how-we-run-our-ai-crew`)
+- New research article: *How We Run Our AI Crew* (`_research/how-we-run-our-ai-crew.md`, `/research/how-we-run-our-ai-crew/`). It describes how West AI Labs runs a supervised Grok Bot crew by following the public Grok Bot practices from SpaceXSI, plus a few general principles of our own (approval gates, second-pair-of-eyes review, scripted and repeatable work, local-first handling of sensitive data, and spend caps). No internal hostnames, tooling, or setup steps.
+
+
 ### Added — brand logo (`feat/brand-logo`) and homepage hero background (`feat/hero-background`)
 - The approved stencil W_ logo (Jason West, 29 Nov 2026): the nav shows the horizontal lockup as an inline SVG (`_includes/brand-logo.svg`, 30 px tall, fills mapped to `--text` / `--muted` / `--accent`, link named "West AI Labs home") instead of the serif text wordmark. Static; the cursor does not blink in the nav. The footer stays text.
 - Favicon and app-icon set from the new mark: `favicon.ico` (16/32/48), `favicon.svg`, `apple-touch-icon.png` (180 px), `assets/favicon-16.png`, `assets/favicon-32.png`, `assets/icon-192.png`, `assets/icon-512.png`, `assets/mask-icon.svg`, and `site.webmanifest`, all linked from the default layout head with a `theme-color`. `assets/favicon-192.png` (off-centre old W) is removed; `icon-192.png` replaces it.
