@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Added — research (`research/ozarks-five-markets`)
+- Draft research article: *Where private AI fits in the Ozarks economy: five local markets* (`_research/where-private-ai-fits-ozarks-economy.md`, `/research/where-private-ai-fits-ozarks-economy/`), on what a firm can hand to a private assistant, and what stays with a person, in five Springfield-metro markets. Front matter is `status: draft` and `published: false` so the page stays off the live site, feed, and sitemap until Jason approves it. Every figure is linked to its source.
+
 ### Changed — open source section (`feat/open-source-section`)
 - Homepage `#opensource` is now two groups, "What we run" and "Learn AI", instead of "The Nebulus Stack". Cards come from `_data/projects.yml` (an `enabled` flag; `nebulus-conductor` and `ai-inference-lab` stay off). Idle Nebulus repos (prime, edge, core, atom, forge) are dropped from the page in favor of a "More of our projects on GitHub →" link to https://github.com/westailabs. Section id `#opensource` and the nav/footer "Open Source" labels are unchanged.
 
