@@ -30,7 +30,7 @@ MUTED = "#94a3b8"
 ACCENT = "#22d3ee"
 RULE = "#6a7483"
 WORDMARK = "West AI Labs"
-LINE = "I build AI systems that run where your data lives."
+LINE = "Bringing AI to Ozarks businesses, on your terms."
 PLACE = "Springfield, Missouri"
 DOMAIN = "westailabs.com"
 
@@ -110,9 +110,20 @@ def main(out: Path) -> None:
     y += 44 + 34
     d.rectangle([MARGIN, y, MARGIN + 120, y + 3], fill=ACCENT)
 
-    # Headline, wrapped to the content width.
+    # Headline, wrapped to the content width. Prefer a break after a comma
+    # when both sides fit, so "…businesses, / on your terms." matches the hero.
     y += 3 + 52
-    for line in wrap(d, LINE, head, W - 2 * MARGIN):
+    content_w = W - 2 * MARGIN
+    if ", " in LINE:
+        first, rest = LINE.split(", ", 1)
+        first = first + ","
+        if d.textlength(first, font=head) <= content_w and d.textlength(rest, font=head) <= content_w:
+            lines = [first, rest]
+        else:
+            lines = wrap(d, LINE, head, content_w)
+    else:
+        lines = wrap(d, LINE, head, content_w)
+    for line in lines:
         d.text((MARGIN, y), line, font=head, fill=TEXT)
         y += int(66 * 1.18)
 
