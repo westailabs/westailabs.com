@@ -78,10 +78,18 @@ section{padding:5.5rem 1.5rem}
 /* Footer: full-opacity muted, never faded */
 footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
 .footer-inner{display:flex;flex-direction:column;gap:.9rem}
-.footer-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+.footer-links{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
 .footer-links a{color:var(--muted);text-decoration:none}
 .footer-links a:hover{color:var(--text);text-decoration:underline}
+footer .social-links{margin-top:0;gap:.75rem 1.4rem}
+footer .social-links a{color:var(--muted);font-size:inherit}
 .footer-legal a{color:inherit}
+
+/* Social links: monochrome currentColor icon plus a text label. Used in About (personal), Contact and the footer (company). */
+.social-links{list-style:none;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.25rem}
+.social-links a{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;text-decoration:none}
+.social-links a:hover{text-decoration:underline}
+.social-icon{width:1em;height:1em;flex-shrink:0;display:block}
 
 @media(max-width:860px){
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 1.5rem 1.25rem;gap:.9rem;border-bottom:1px solid var(--line)}
@@ -127,10 +135,10 @@ footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top
       <a href="/#opensource">Open Source</a>
       <a href="/research/">Research</a>
       <a href="/#about">About</a>
-      <a href="mailto:info@westailabs.com">info@westailabs.com</a>
-      <a href="https://github.com/westailabs" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:{{ site.data.social.email }}">{{ site.data.social.email }}</a>
+      {% include social-links.html links=site.data.social.company %}
     </div>
-    <div class="footer-legal">© 2026 West AI Labs LLC. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. Code <a href="https://github.com/westailabs/westailabs.com/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</div>
+    <div class="footer-legal">© 2026 {{ site.data.social.legal_name }}. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. Code <a href="https://github.com/westailabs/westailabs.com/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</div>
   </div>
 </div>
 </footer>
