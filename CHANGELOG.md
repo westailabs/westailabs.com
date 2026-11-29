@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Added — AI Inference Lab card (`feat/learn-ai-inference-lab-card`)
+- The homepage Learn AI group now shows the ai-inference-lab card (`enabled: true` in `_data/projects.yml`). The blurb matches the reframed lab: a hands-on lab that builds a working AI inference service on Google Cloud in six Terraform phases, each with a branch and design notes. `nebulus-conductor` stays hidden.
+
 ### Changed — open source section (`feat/open-source-section`)
 - Homepage `#opensource` is now two groups, "What we run" and "Learn AI", instead of "The Nebulus Stack". Cards come from `_data/projects.yml` (an `enabled` flag; `nebulus-conductor` and `ai-inference-lab` stay off). Idle Nebulus repos (prime, edge, core, atom, forge) are dropped from the page in favor of a "More of our projects on GitHub →" link to https://github.com/westailabs. Section id `#opensource` and the nav/footer "Open Source" labels are unchanged.
 
