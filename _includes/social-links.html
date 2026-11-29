@@ -1,0 +1,12 @@
+{% if site.data.social and site.data.social.size > 0 %}
+<ul class="social-links">
+  {% for link in site.data.social %}
+  <li>
+    <a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}">
+      {% if link.icon %}{% include {{ link.icon }} %}{% endif %}
+      <span>{{ link.name }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

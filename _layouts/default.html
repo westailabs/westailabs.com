@@ -83,6 +83,12 @@ footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top
 .footer-links a:hover{color:var(--text);text-decoration:underline}
 .footer-legal a{color:inherit}
 
+/* Founder social links in About. Text plus a monochrome currentColor icon. */
+.social-links{list-style:none;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.25rem}
+.social-links a{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;text-decoration:none}
+.social-links a:hover{text-decoration:underline}
+.social-icon{width:1em;height:1em;flex-shrink:0;display:block}
+
 @media(max-width:860px){
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 1.5rem 1.25rem;gap:.9rem;border-bottom:1px solid var(--line)}
   .nav-links.open{display:flex}

@@ -1,0 +1,6 @@
+# Founder social profiles shown in the About Jason / founder bio.
+# Add a row (name, url, label, icon) to publish another profile.
+- name: LinkedIn
+  url: https://linkedin.com/in/jlwestsr
+  label: Jason West on LinkedIn
+  icon: icon-linkedin.svg
