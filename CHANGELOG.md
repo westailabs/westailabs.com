@@ -2,6 +2,12 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — /local/ data-handling and scope copy (`fix/local-trust-copy`)
+- The "You stay in charge" trust bullet no longer says financial records and client files never go to an online service. It now says bank and card numbers, tax documents, and full client files are not sent to an online AI service; the in-office computer for that work is marked not offered yet, so those steps stay manual (Lookout N3); and everyday helpers may use an online service in the client's name with only the fields agreed in writing. The FAQ answers on safety and cost match (Lookout review S1/S2, 30 Nov 2026).
+- New "Clear limits" trust bullet: no medical or health-records work (including health insurance claims), and helpers don't send automated or bulk texts; every text is a draft the client approves (approved by Jason West, 30 Nov 2026). The "Who it's for" appointments entry is caveated, and the missed-call and reminder cards say each text goes out only after approval.
+- "Drafts first, always" and the FAQ "Will it talk to my customers on its own?" no longer imply helpers later send on their own. Drafts first: more autonomy is only for tasks the client approves in writing, and never for automated or bulk texting until legally reviewed (Lookout wording); the FAQ says nothing goes out in the client's name without their OK (Plumb review B1).
+- How it works: step 1 adds video, step 2 is "A paid assessment" priced in writing after the free look and agrees in writing what the helper may see and what stays manual, step 3 measures the starting point first, and step 5 fixes what breaks during business hours (response times agreed in writing). A capacity line under pricing says we take on two new businesses at a time.
+
 ### Added — AI Inference Lab card (`feat/learn-ai-inference-lab-card`)
 - The homepage Learn AI group now shows the ai-inference-lab card (`enabled: true` in `_data/projects.yml`). The blurb matches the reframed lab: a hands-on lab that builds a working AI inference service on Google Cloud in six Terraform phases, each with a branch and design notes. `nebulus-conductor` stays hidden.
 
