@@ -1,0 +1,27 @@
+# Public contact details and social profiles for westailabs.com.
+# Personal links belong only in Jason's About bio.
+# Company links belong in Contact sections and the site footer.
+# Email, legal name, and both link lists are the single source of truth.
+email: info@westailabs.com
+company_name: West AI Labs
+legal_name: West AI Labs LLC
+
+personal:
+  - name: LinkedIn
+    url: https://linkedin.com/in/jlwestsr
+    label: Jason West on LinkedIn
+    icon: icon-linkedin.svg
+  - name: GitHub
+    url: https://github.com/jlwestsr
+    label: Jason West on GitHub
+    icon: icon-github.svg
+
+company:
+  - name: LinkedIn
+    url: https://www.linkedin.com/company/west-ai-labs
+    label: West AI Labs on LinkedIn
+    icon: icon-linkedin.svg
+  - name: GitHub
+    url: https://github.com/westailabs
+    label: West AI Labs on GitHub
+    icon: icon-github.svg

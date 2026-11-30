@@ -7,7 +7,8 @@ This file is repo documentation. It is excluded from the Jekyll build (`docs` an
 | Date (America/Chicago) | Decision |
 | --- | --- |
 | 29 Nov 2026 | **Palette approved** for the restyle. Quoted approval: "Approve … charcoal and single-cyan palette for the restyle." Approved tokens: charcoal `#1e2024` / `#262930`, text `#e2e8f0`, muted `#94a3b8`, single cyan accent `#22d3ee`. Violet `#a78bfa` is **not** part of the approved palette (optional, unapproved). Approved by Jason West, 29 Nov 2026 (America/Chicago); relayed via the chief of staff and confirmed directly to the code reviewer. |
-| 29 Nov 2026 | **Palette applied site-wide** on the local branch `feat/cyberpunk-theme`, cut from `develop` `f113051`, after Jason asked for the website theme to be put in place. Applied with Source Serif 4 headings (now self-hosted), cyan section labels, 4 px radii, one content width, and a derived hairline token `#6a7483`. Not pushed, merged, or deployed; pending Jason's review. Logo files, voice, and the other recommendations below remain **not yet decided**. |
+| 29 Nov 2026 | **Palette applied site-wide** on the local branch `feat/cyberpunk-theme`, cut from `develop` `f113051`, after Jason asked for the website theme to be put in place. Applied with Source Serif 4 headings (now self-hosted), cyan section labels, 4 px radii, one content width, and a derived hairline token `#6a7483`. Not pushed, merged, or deployed; pending Jason's review. Voice and the other recommendations below remain **not yet decided**; the logo was decided separately (next row). |
+| 29 Nov 2026 | **Logo approved:** the stencil W_ lockup (Jason West: "Let's get that hero and logo in place on the website."). Applied on the local branch `feat/brand-logo`, cut from `develop` `88afbfd`: nav lockup, favicon and app-icon set, web manifest, and share card. Not pushed, merged, or deployed. See [Logo usage](#logo-usage). |
 
 Where each look lives:
 
@@ -65,9 +66,9 @@ These are the problems and gaps that should be settled before any visual work is
 
 5. **Violet `#a78bfa` is not part of the approved palette.** It is AA only (5.99:1 on `#1e2024`, 5.35:1 on `#262930`; fails AAA) and is the color most likely to read as generic "AI purple." The cyan→violet gradient on the old hero ("Ships") and the Research Library title is the most template-like device in the pre-refresh snapshot. Leave it in the historical record only. Do not use it in a restyle unless it is separately approved. If it ever appears, never in a gradient with cyan, never as a glow, never as small body text on the raised bands.
 
-6. **There is no usable web logo file.** `assets/logo-dark.png` is a 1536×1024 lockup (W mark plus "WEST AI LABS") on a baked-in `#161b23` field, 321 KB. The lockup itself is only 564×338 px inside that canvas, with ~485 px of unused padding on each side. At `e5d16b2` the nav used it at `height:32px`, which scales the actual lockup to about 10.5 px tall — illegible — and then set "West AI Labs" as text next to it. `assets/logo-light.png` is a 2.0 MB brushed-metal render, never referenced in HTML on either revision. There is no SVG, no transparent PNG, no W-only mark for the nav, and no light-background version that is actually a logo (the "light" file is a product shot of steel). Favicons exist (`favicon-32.png`, `favicon-192.png`) but the W is not vertically centered (in the 192, the mark sits at y=101–169 of 192). `logo-dark.png` is also unreferenced on `develop` (text wordmark only). This is the largest asset gap.
+6. **There is no usable web logo file.** `assets/logo-dark.png` is a 1536×1024 lockup (W mark plus "WEST AI LABS") on a baked-in `#161b23` field, 321 KB. The lockup itself is only 564×338 px inside that canvas, with ~485 px of unused padding on each side. At `e5d16b2` the nav used it at `height:32px`, which scales the actual lockup to about 10.5 px tall — illegible — and then set "West AI Labs" as text next to it. `assets/logo-light.png` is a 2.0 MB brushed-metal render, never referenced in HTML on either revision. There is no SVG, no transparent PNG, no W-only mark for the nav, and no light-background version that is actually a logo (the "light" file is a product shot of steel). Favicons exist (`favicon-32.png`, `favicon-192.png`) but the W is not vertically centered (in the 192, the mark sits at y=101–169 of 192). `logo-dark.png` is also unreferenced on `develop` (text wordmark only). This is the largest asset gap. **Resolved on `feat/brand-logo`:** vector lockups, marks, transparent PNGs, and a centred favicon set in `assets/brand/` (see [Logo usage](#logo-usage)).
 
-7. **Logo field vs. page background do not match.** The baked field in `logo-dark.png` and the favicons is about `#161b23` / `#151921`. The dark page token is `#1e2024`. Placing the padded PNG on the page shows a darker rectangle.
+7. **Logo field vs. page background do not match.** The baked field in `logo-dark.png` and the favicons is about `#161b23` / `#151921`. The dark page token is `#1e2024`. Placing the padded PNG on the page shows a darker rectangle. **Resolved on `feat/brand-logo`:** the new logo files are transparent or use `#1e2024`.
 
 8. **Google Fonts on the live paper site is a privacy and performance cost.** Every page preconnects to `fonts.googleapis.com` and `fonts.gstatic.com` and loads Source Serif 4 (opsz 8..60, weights 400 and 600, italic 400 only) from Google. Visitor IPs go to Google. The CSS is render-blocking (mitigated by `display=swap`, which can still flash unstyled type). `e5d16b2` used system UI fonts only — faster and private, but generic. **Resolved on this branch:** Source Serif 4 is self-hosted (see [How fonts are loaded](#how-fonts-are-loaded)); no requests go to Google Fonts.
 
@@ -75,7 +76,7 @@ These are the problems and gaps that should be settled before any visual work is
 
 10. **The site is visually inconsistent with itself today.** On `develop`, `:root` is paper/ink/teal, but `--cyan` and `--violet` are aliases for `--accent` and `--accent-dark`. `/local/` and the research layouts still speak those old names, so a future typo can silently restyle the wrong pages. `/local/` still uses emoji "icon" cards, 14–18 px radii, and 999 px pills, which the homepage refresh dropped. `/research/` hardcodes `#fffdf9` instead of `var(--paper2)` or `var(--panel)`. Homepage wrap is 1040 px; the shared `.container` and nav are 1100 px; `/local/` is 980 px. **Resolved on this branch:** one token set in `:root`, no aliases, no page-level colors, numbered cards instead of emoji, 4 px radii, and one `--wrap` of 1040 px.
 
-11. **Several assets are unused or missing.** On `develop`, `logo-dark.png`, `logo-light.png`, `moto-avatar.png`, `cael-avatar.png`, and `nebulus-stack.png` (2.8 MB) are unreferenced. The `/local/` bio still waits on `assets/images/jason-local.jpg`, which is not in the repo; the page shows "JW" initials. No `apple-touch-icon`, no `favicon.ico`, no mask-icon.
+11. **Several assets are unused or missing.** On `develop`, `logo-dark.png`, `logo-light.png`, `moto-avatar.png`, `cael-avatar.png`, and `nebulus-stack.png` (2.8 MB) are unreferenced. The `/local/` bio still waits on `assets/images/jason-local.jpg`, which is not in the repo; the page shows "JW" initials. No `apple-touch-icon`, no `favicon.ico`, no mask-icon. **Icons resolved on `feat/brand-logo`.**
 
 12. **`_layouts/default.html` declares two Twitter card types** (`summary_large_image` and then `summary`). Not a visual-token issue, but it is an inconsistency in the same head as the OG image.
 
@@ -307,41 +308,96 @@ That is a third-party request on every page: privacy (Google sees the visitor) a
 
 ## Logo usage
 
-*Partly applied on `feat/cyberpunk-theme` (see [Applied on this branch](#applied-on-this-branch)); the rest is a recommendation. The 29 Nov 2026 approval covers the palette; the branch is pending Jason's review.*
+**Approved by Jason West, 29 Nov 2026 (America/Chicago):** the stencil W_ lockup. Applied to the site on the local branch `feat/brand-logo` (cut from `develop` `88afbfd`); not pushed, merged, or deployed. It replaces the earlier pointed-W files (`assets/logo-dark.png`, `assets/logo-light.png`, the off-centre favicons), which are now unreferenced.
 
-### What exists
+### The mark
 
-| File | Size | What it actually is | Used in |
-| --- | --- | --- | --- |
-| `assets/logo-dark.png` | 1536×1024, 321 KB, RGB | White W lockup + "WEST AI LABS" on a baked `#161b23` field. Content box is 564×338, with ~300–490 px of empty field on every side. The W sits above an 88 px gap, then the wordmark. | `e5d16b2` nav at `height:32px`. **Unused on `develop`.** |
-| `assets/logo-light.png` | 1536×1024, 2.0 MB, RGB | A photographic brushed-metal render of the same W and wordmark, engraved into steel. Not a transparent or flat logo. | **Never referenced** in HTML on either revision. |
-| `assets/favicon-192.png` | 192×192, 19 KB | White W only, same dark field. Mark is 80×69 and vertically off-center (top pad 101, bottom pad 22). | `<link rel="icon" sizes="192x192">` |
-| `assets/favicon-32.png` | 32×32, 1.3 KB | Same W, 14×13 px, also low in the canvas. | `<link rel="icon" sizes="32x32">` |
+- A stencil-cut **W** with one vertical bridge at the apex, so it splits into two V's.
+- Under it, a short grey hazard-stripe band.
+- At the end of the band, a chamfered **cyan cursor block** (top-right and bottom-left corners cut at 45°).
+- The name, **"West AI Labs"**, is set in IBM Plex Mono Medium (SIL OFL) and converted to outlines, so no font file ships with the logo and no webfont is loaded.
 
-There is no SVG, no transparent PNG, no apple-touch-icon, no favicon.ico, no monochrome mask-icon, and no official lockup at a production size. Logos and the West AI Labs name are trademarks (see `LICENSE-CONTENT`); they are not covered by the CC BY 4.0 content license.
+It draws on stencilled industrial marking and the terminal cursor: restrained, institutional cyberpunk rather than neon.
 
-The mark itself is a geometric, pointed W — two overlapping chevrons under a broken crossbar. It is original and worth using. The files around it are not ready.
+**No tagline.** No tagline appears on any lockup, favicon, card, or merch file (Jason West, 29 Nov 2026). Any future tagline is a copy decision and needs a new approval.
 
-### Clear space and minimum size
+**Why the bridge sits at the apex.** Four placements were compared. Cuts at both bottom vertices read as "\N"; cuts across the shoulders turn the tips into dots ("iWi"); a low horizontal bar splits the letter in half. The apex split keeps the W's outline intact and puts the gap where a stencil cutter would. At 16 px the gap closes and the letter is simply a W.
 
-No formal clear-space or minimum-size rule exists in the repo. The only historical use (`height:32px` on the padded 1536×1024 file) is not a usable rule, because it made the lockup about 10.5 px tall.
+### Colour
 
-Recommendation, not yet decided, derived from the asset, not from a prior spec:
+| Element | On dark | On light |
+| --- | --- | --- |
+| W and name | `#e2e8f0` (`--text`) | `#1e2024` (`--bg`) |
+| Hazard stripes | `#94a3b8` (`--muted`) | `#6a7483` (`--line`) |
+| Cursor | `#22d3ee` (`--accent`) | `#22d3ee` |
 
-- Prefer a **W-only mark** in the nav and a **typeset wordmark** ("West AI Labs") beside it, rather than the baked lockup. The baked wordmark in the PNG is all-caps and a different width than the site type.
-- **W-only minimum:** 24 px tall. The 32 px favicon already has only a 13 px-tall mark and is tight; do not go smaller in the nav.
-- **Lockup minimum, if a cropped lockup is used:** about 90 px tall or about 150 px wide, so the "WEST AI LABS" line stays around 14 px in cap height (in the current file the wordmark is ~53 px inside a 338 px-tall lockup).
-- **Clear space:** at least the height of the W's stem on every side of the mark. Do not place the baked `#161b23` rectangle on `#1e2024` and call the empty PNG padding "clear space."
-- On dark fields, the mark is white. On light fields, there is **no production file**; do not invert `logo-dark.png` ad hoc and do not use `logo-light.png` as the light logo.
+- **Cyan is the cursor only.** Never on the W, the stripes, or the name.
+- **Mono versions:** everything in one colour, charcoal `#1e2024` or white.
+- No gradients, glows, violet, italics, outlines, or effects.
+
+| Pair | Ratio | Result |
+| --- | ---: | --- |
+| Cyan on `#1e2024` | 9.03:1 | pass |
+| Cyan on `#262930` | 8.06:1 | pass |
+| Text on `#1e2024` | 13.23:1 | pass |
+| Stripes `#94a3b8` on `#1e2024` | 6.36:1 | pass |
+| Charcoal on white | 16.31:1 | pass |
+| Stripes `#6a7483` on white | 4.73:1 | pass |
+| Cyan on white | 1.81:1 | fails |
+
+Because cyan fails on white, on light backgrounds the cursor is decoration only; the W and name carry the logo.
+
+### Clear space and minimum sizes
+
+**Clear space:** at least the height of the hazard band (the cursor's height) on every side. No text or frame edges inside it.
+
+| Item | Screen | Print |
+| --- | --- | --- |
+| Horizontal lockup | 160 px wide | 1.5 in (38 mm) wide |
+| Stacked lockup | 96 px wide | 1.0 in wide |
+| Mark | 24 px | 0.5 in (13 mm) |
+
+- Below 24 px on screen, use the favicon cut. Below 0.5 in in print, or for small embroidery, use the "small cut": a solid W with no bridge and three heavier stripes.
+- The apex bridge is about 4% of the mark's width and disappears in the horizontal lockup below about 110 px wide. That is acceptable; the W still reads.
+
+### On the website
+
+- **Nav:** the horizontal-dark lockup, inlined from `_includes/brand-logo.svg`, 30 px tall (about 170 px wide) at every width, including the mobile layout beside the Menu button. Its fills are classes (`.logo-ink`, `.logo-band`, `.logo-cursor`) mapped to `--text`, `--muted`, and `--accent` in `_layouts/default.html`, so the logo follows the tokens. The link's accessible name is "West AI Labs home"; the SVG itself is `aria-hidden`. No hover recolour.
+- **Static in the nav.** The cursor does not blink in the nav: the homepage hero has its own blinking terminal cursor, and the rule is one blinking cursor per page. Any blinking use must stop or respect `prefers-reduced-motion: reduce`, and must not run longer than 5 seconds without a way to pause it (WCAG 2.2.2).
+- **Footer:** text only (the legal line names West AI Labs LLC). No second logo.
+- **Icons:** `favicon.ico` (16/32/48) and `favicon.svg` at the root, `assets/favicon-16.png` (hand-drawn on the 16 px grid), `assets/favicon-32.png` (pixel-snapped), `apple-touch-icon.png` (180 px, full-bleed charcoal) at the root, `assets/icon-192.png` and `assets/icon-512.png` (mark inside the central 62%, safe as maskable), `assets/mask-icon.svg` (one colour, small cut), and `site.webmanifest`. Favicons stay static.
+- **Structured data:** `_config.yml` `logo:` points at `assets/icon-512.png` (square, for jekyll-seo-tag's Organization logo).
+- **Share card:** `scripts/make_og_image.py` places `assets/brand/logo-horizontal-dark.png` at 64 px tall in place of the old serif wordmark; the cursor replaces the old cyan rule.
+
+### Files in `assets/brand/`
+
+- Horizontal: `logo-horizontal-dark.svg`, `logo-horizontal-light.svg`, `logo-horizontal-mono-charcoal.svg`, `logo-horizontal-mono-white.svg`, plus `logo-horizontal-dark.png` and `logo-horizontal-light.png` (1024 px wide, transparent).
+- Stacked: `logo-stacked-dark.svg`, `logo-stacked-light.svg`, `logo-stacked-mono-charcoal.svg`, `logo-stacked-mono-white.svg`.
+- Mark: `mark-dark.svg`, `mark-light.svg`, `mark-mono-charcoal.svg`, `mark-mono-white.svg`. The stencil gap is a real transparent hole, not painted background.
+- `icon-tile.svg`: the mark on a charcoal rounded square for avatars.
+
+Logos and the West AI Labs name are trademarks (see `LICENSE-CONTENT`); they are not covered by the CC BY 4.0 content license.
+
+### Print and merch (approximate colour)
+
+| Screen colour | Print approximation |
+| --- | --- |
+| Cyan `#22d3ee` | approx. Pantone 311 C (CMYK about C86 M11 Y0 K7). Screen cyan prints duller; ask for a proof. |
+| Charcoal `#1e2024` | approx. Pantone 433 C. On garments, use the garment colour. |
+| Light `#e2e8f0` | White ink, or approx. Pantone Cool Gray 1 C |
+| Stripes `#94a3b8` | approx. Pantone 536 C, or the main ink for a two-colour job |
+
+None of these were checked against a swatch book. Print minimums: mark 0.5 in with the bridge (0.375 in with the small cut); horizontal lockup 1.5 in wide. On hats, mark only; below 1.75 in of ink, embroider the small cut.
 
 ### Don'ts
 
-- Don't use the padded `logo-dark.png` at small sizes.
-- Don't place that file on a background other than its own field; the baked edge will show.
-- Don't use the metal render (`logo-light.png`) on the website, in social cards, or as a favicon.
-- Don't add glows, gradients, chrome, or scanlines to the mark.
-- Don't recolor the W in cyan or violet for decoration.
-- Don't lock the wordmark into a raster. Set it in Source Serif 4 (or, if a sans wordmark is wanted later, in the body sans) and keep the W as a vector.
+- Don't make anything other than the cursor cyan, and don't recolour the cursor.
+- Don't move the bridge, add bridges, or reverse or rotate the stripes.
+- Don't use yellow-and-black hazard stripes.
+- Don't add a tagline, a second cursor, glows, gradients, outlines, drop shadows, or italics.
+- Don't stretch or condense the mark, or re-set the name in another font.
+- Don't animate anything except the cursor, and never in print, email, or favicons.
+- Don't use the retired `assets/logo-dark.png` or the metal render `assets/logo-light.png` anywhere.
 - Don't put other marks (bot avatars, the Nebulus stack render) in the position of the company logo.
 
 ---
@@ -383,7 +439,7 @@ Recommendation, not yet decided: develop spacing and 4 px radii, on the approved
 
 - Slot: `assets/og-image.png`. Referenced from `_layouts/default.html` as `og:image` and `twitter:image`.
 - Dimensions: **1200×630** (`og:image:width` / `og:image:height` are already set).
-- On `develop`: a generated paper card — serif wordmark "West AI Labs", a 120×3 px teal rule, the hero line "Bringing AI to Ozarks businesses, on your terms.", "Springfield, Missouri" on the left, `westailabs.com` on the right, a `#dcd3c3` hairline above the footer row. Colors are hardcoded at the top of `scripts/make_og_image.py` and must stay in sync with `:root`. Margin 90 px. Type is Source Serif (semibold 44 / 66, regular 28) via `fc-match`, falling back to other serifs, then DejaVu Serif, then Pillow's default.
+- On `develop` before the palette: a generated paper card — serif wordmark "West AI Labs", a 120×3 px teal rule, the hero line "Bringing AI to Ozarks businesses, on your terms.", "Springfield, Missouri" on the left, `westailabs.com` on the right, a `#dcd3c3` hairline above the footer row. Colors are hardcoded at the top of `scripts/make_og_image.py` and must stay in sync with `:root`. Margin 90 px. Type is Source Serif (semibold 44 / 66, regular 28) via `fc-match`, falling back to other serifs, then DejaVu Serif, then Pillow's default.
 - On `e5d16b2`: a screenshot of the dark homepage, including a stale "The Team" nav item. Do not go back to screenshots.
 
 Regenerate the current (paper) card:
@@ -396,6 +452,8 @@ python3 scripts/make_og_image.py out.png    # writes somewhere else
 Needs Pillow, and fontconfig (`fc-match`) plus a Source Serif 4 install for the card to match the site. `scripts/` is excluded from the Jekyll build in `_config.yml`.
 
 **Applied on this branch:** `make_og_image.py` uses `BG` `#1e2024`, `TEXT` `#e2e8f0`, `MUTED` `#94a3b8`, `ACCENT` `#22d3ee`, and `RULE` `#6a7483`, renders with the self-hosted Source Serif 4, and writes a flat 1200×630 card (no gradients, no imagery). The tests fail if those drift from `:root`.
+
+**On `feat/brand-logo`:** the serif wordmark and cyan rule are replaced by the horizontal logo PNG (`assets/brand/logo-horizontal-dark.png`, 64 px tall); the logo's cursor is the cyan accent.
 
 ---
 

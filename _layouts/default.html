@@ -18,11 +18,16 @@
   gtag('js', new Date());
   gtag('config', 'G-FY6CCE6E37');
 </script>
-<!-- favicon -->
+<!-- favicons and app icons (stencil W mark; sources in assets/brand/, see docs/BRAND.md) -->
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/assets/mask-icon.svg" color="#1e2024">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1e2024">
 <link rel="preload" href="/assets/fonts/source-serif-4-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="shortcut icon" href="/favicon.ico">
 <style>
 /* Source Serif 4, self-hosted. Unmodified latin variable file (wght, opsz axes) from the
    SIL Open Font License release; see assets/fonts/OFL.txt. Only 400 and 600 are used. */
@@ -55,8 +60,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--text)}
 /* Nav: solid charcoal, no blur */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav-inner{max-width:calc(var(--wrap) + 3rem);margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--text);text-decoration:none;letter-spacing:-.01em}
-.nav-logo:hover{color:var(--accent)}
+/* Logo: inline SVG lockup (_includes/brand-logo.svg). Static, no hover recolor; cyan is the cursor only. */
+.nav-logo{display:inline-flex;align-items:center;flex-shrink:0;line-height:0;text-decoration:none}
+.nav-logo .logo{display:block;height:30px;width:auto}
+.logo-ink{fill:var(--text)}
+.logo-band{fill:var(--muted)}
+.logo-cursor{fill:var(--accent)}
 .nav-links{display:flex;gap:1.6rem;list-style:none}
 .nav-links a{color:var(--muted);font-size:.9rem;text-decoration:none}
 .nav-links a:hover,.nav-links a.active{color:var(--text);text-decoration:underline}
@@ -69,10 +78,18 @@ section{padding:5.5rem 1.5rem}
 /* Footer: full-opacity muted, never faded */
 footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
 .footer-inner{display:flex;flex-direction:column;gap:.9rem}
-.footer-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+.footer-links{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
 .footer-links a{color:var(--muted);text-decoration:none}
 .footer-links a:hover{color:var(--text);text-decoration:underline}
+footer .social-links{margin-top:0;gap:.75rem 1.4rem}
+footer .social-links a{color:var(--muted);font-size:inherit}
 .footer-legal a{color:inherit}
+
+/* Social links: monochrome currentColor icon plus a text label. Used in About (personal), Contact and the footer (company). */
+.social-links{list-style:none;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.25rem}
+.social-links a{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;text-decoration:none}
+.social-links a:hover{text-decoration:underline}
+.social-icon{width:1em;height:1em;flex-shrink:0;display:block}
 
 @media(max-width:860px){
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem 1.5rem 1.25rem;gap:.9rem;border-bottom:1px solid var(--line)}
@@ -90,7 +107,7 @@ footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top
 
 <nav>
 <div class="nav-inner">
-  <a href="/" class="nav-logo">West AI Labs</a>
+  <a href="/" class="nav-logo" aria-label="West AI Labs home">{% include brand-logo.svg %}</a>
   <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">Menu</button>
   <ul class="nav-links">
     <li><a href="/#services" onclick="this.closest('.nav-links').classList.remove('open')">Services</a></li>
@@ -118,10 +135,10 @@ footer{padding:2.5rem 1.5rem 3rem;font-size:.85rem;color:var(--muted);border-top
       <a href="/#opensource">Open Source</a>
       <a href="/research/">Research</a>
       <a href="/#about">About</a>
-      <a href="mailto:info@westailabs.com">info@westailabs.com</a>
-      <a href="https://github.com/westailabs" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:{{ site.data.social.email }}">{{ site.data.social.email }}</a>
+      {% include social-links.html links=site.data.social.company %}
     </div>
-    <div class="footer-legal">© 2026 West AI Labs LLC. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. Code <a href="https://github.com/westailabs/westailabs.com/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</div>
+    <div class="footer-legal">© 2026 {{ site.data.social.legal_name }}. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>. Code <a href="https://github.com/westailabs/westailabs.com/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.</div>
   </div>
 </div>
 </footer>
