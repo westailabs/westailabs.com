@@ -2,6 +2,11 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — /local/ data-handling and scope copy (`fix/local-trust-copy`)
+- The "You stay in charge" trust bullet no longer says financial records and client files never go to an online service. It now says bank and card numbers, tax documents, and full client files are not sent to an online AI service; the in-office computer for that work is marked coming soon, with those steps manual until then; and everyday helpers may use an online service in the client's name with only the fields agreed in writing. The FAQ answers on safety and cost match (Lookout review S1/S2, 30 Nov 2026).
+- New "Clear limits" trust bullet and a "Who it's for" note: no medical or health-records work, and helpers don't send automated or bulk texts; every text is a draft the client approves (approved by Jason West, 30 Nov 2026). The appointments entry is caveated, and the missed-call and reminder cards say each text goes out only after approval.
+- How it works: step 1 adds video, step 2 is "A paid assessment" priced in writing after the free look and agrees in writing what the helper may see and what stays manual, step 3 measures the starting point first, and step 5 fixes what breaks during business hours with agreed response times. A capacity line under pricing says we take on two new businesses at a time.
+
 ### Added — AI Inference Lab card (`feat/learn-ai-inference-lab-card`)
 - The homepage Learn AI group now shows the ai-inference-lab card (`enabled: true` in `_data/projects.yml`). The blurb matches the reframed lab: a hands-on lab that builds a working AI inference service on Google Cloud in six Terraform phases, each with a branch and design notes. `nebulus-conductor` stays hidden.
 
