@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — homepage hero CTA (`feat/cta-more-info`)
+- The homepage hero primary button is now "More Info →" and points at `/local/`. The secondary "Larger organization? Book a systems review →" link is unchanged. The "Book a free 30-minute look" button and copy on `/local/` are unchanged.
+
 ### Added — About Jason social links (`feat/about-jason-social-links`)
 - The homepage About section and the /local/ "About Jason" bio now include a small social-links list with Jason West's personal LinkedIn (`https://linkedin.com/in/jlwestsr`) and personal GitHub (`https://github.com/jlwestsr`). Links open in a new tab with `rel="noopener"` and accessible names ("Jason West on LinkedIn", "Jason West on GitHub").
 - Public contact details come from one source, `_data/social.yml`, via `_includes/social-links.html` (personal vs company lists). The public email is `info@westailabs.com` and the legal name is West AI Labs LLC. Homepage Contact, the /local/ "Contact us" section, and the site footer all use the company LinkedIn (`https://www.linkedin.com/company/west-ai-labs`) and organization GitHub (`https://github.com/westailabs`), with accessible names ("West AI Labs on LinkedIn", "West AI Labs on GitHub"). Personal links stay only in Jason's bio; company links stay in Contact and the footer. The footer previously had GitHub only; it now also has the company LinkedIn. The /local/ contact section previously had email only. Contact (homepage and /local/) and the footer render those company links with the same icon-and-label social-links include as the About bio (labels “LinkedIn” and “GitHub”, accessible names “West AI Labs on …”). Footer social links stay muted, like the other footer links.
