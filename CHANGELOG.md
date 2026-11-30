@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Added — AI Inference Lab card (`feat/learn-ai-inference-lab-card`)
+- The homepage Learn AI group now shows the ai-inference-lab card (`enabled: true` in `_data/projects.yml`). The blurb matches the reframed lab: a hands-on lab that builds a working AI inference service on Google Cloud in six Terraform phases, each with a branch and design notes. `nebulus-conductor` stays hidden.
+
 ### Added — research (`feat/article-how-we-run-our-ai-crew`)
 - New research article: *How We Run Our AI Crew* (`_research/how-we-run-our-ai-crew.md`, `/research/how-we-run-our-ai-crew/`). It describes how West AI Labs runs a supervised Grok Bot crew by following the official Grok Bot documentation, plus a few general additions of our own (approval gates, second-pair-of-eyes review, scripted and repeatable work, a rule that the crew does not touch client-sensitive data, and budget caps on metered model calls). No internal hostnames, tooling, or setup steps. Wording follows Galley's review and Jason's direction to credit the official Grok Bot documentation without naming the org.
 
