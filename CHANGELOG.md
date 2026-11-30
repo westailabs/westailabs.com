@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — /local/ Drafts first wording (`fix/local-drafts-wording`)
+- The "Drafts first, always" trust bullet now reads: "Helpers draft, and you decide what goes out. Anything beyond drafting is a task you approve in writing, and we don't do automated or bulk texting." It replaces the earlier wording (approved by Jason West, 30 Nov 2026).
+
 ### Changed — /local/ data-handling and scope copy (`fix/local-trust-copy`)
 - The "You stay in charge" trust bullet no longer says financial records and client files never go to an online service. It now says bank and card numbers, tax documents, and full client files are not sent to an online AI service; the in-office computer for that work is marked not offered yet, so those steps stay manual (Lookout N3); and everyday helpers may use an online service in the client's name with only the fields agreed in writing. The FAQ answers on safety and cost match (Lookout review S1/S2, 30 Nov 2026).
 - New "Clear limits" trust bullet: no medical or health-records work (including health insurance claims), and helpers don't send automated or bulk texts; every text is a draft the client approves (approved by Jason West, 30 Nov 2026). The "Who it's for" appointments entry is caveated, and the missed-call and reminder cards say each text goes out only after approval.
