@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Added — research (`research/ozarks-five-markets`)
+- Draft research article: *Where private AI fits in the Ozarks economy: five local markets* (`_research/where-private-ai-fits-ozarks-economy.md`, `/research/where-private-ai-fits-ozarks-economy/`), on what a firm can hand to a private assistant, and what stays with a person, in five Springfield-metro markets. Front matter is `status: draft` and `published: false` so the page stays off the live site, feed, and sitemap until Jason approves it. On approval, set `date` and `last_updated` to the actual publish day: the draft is dated 2026-12-15, and Jekyll hides future-dated items. Every figure is linked to its source.
+
 ### Changed — /local/ Drafts first wording (`fix/local-drafts-wording`)
 - The "Drafts first, always" trust bullet now reads: "Helpers draft, and you decide what goes out. Anything beyond drafting is a task you approve in writing, and we don't do automated or bulk texting." It replaces the earlier wording (approved by Jason West, 30 Nov 2026).
 
