@@ -29,7 +29,6 @@ TEXT = "#e2e8f0"
 MUTED = "#94a3b8"
 ACCENT = "#22d3ee"
 RULE = "#6a7483"
-WORDMARK = "West AI Labs"
 LINE = "Bringing AI to Ozarks businesses, on your terms."
 PLACE = "Springfield, Missouri"
 DOMAIN = "westailabs.com"
@@ -39,6 +38,10 @@ MARGIN = 90
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = REPO / "assets" / "og-image.png"
+# The horizontal lockup (stencil W, hazard band, cyan cursor, "West AI Labs"), a 1024 px wide
+# transparent PNG exported from assets/brand/logo-horizontal-dark.svg.
+LOGO = REPO / "assets" / "brand" / "logo-horizontal-dark.png"
+LOGO_H = 64
 
 SEMIBOLD = ["Source Serif 4:semibold", "Source Serif Pro:semibold", "IBM Plex Serif:semibold",
             "Noto Serif:semibold", "DejaVu Serif:bold"]
@@ -100,19 +103,18 @@ def main(out: Path) -> None:
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
 
-    mark = find_font(SEMIBOLD, 44)
     head = find_font(SEMIBOLD, 66)
     small = find_font(REGULAR, 28)
 
-    # Wordmark, then the thin cyan rule.
+    # Logo lockup. Its cursor is the card's cyan accent, so there is no separate rule.
     y = MARGIN
-    d.text((MARGIN, y), WORDMARK, font=mark, fill=TEXT)
-    y += 44 + 34
-    d.rectangle([MARGIN, y, MARGIN + 120, y + 3], fill=ACCENT)
+    logo = Image.open(LOGO).convert("RGBA")
+    logo = logo.resize((round(logo.width * LOGO_H / logo.height), LOGO_H), Image.LANCZOS)
+    img.paste(logo, (MARGIN, y), logo)
 
     # Headline, wrapped to the content width. Prefer a break after a comma
     # when both sides fit, so "…businesses, / on your terms." matches the hero.
-    y += 3 + 52
+    y += LOGO_H + 64
     content_w = W - 2 * MARGIN
     if ", " in LINE:
         first, rest = LINE.split(", ", 1)

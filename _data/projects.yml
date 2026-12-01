@@ -33,8 +33,7 @@ groups:
         url: https://github.com/westailabs/neo-harness
         blurb: "An early-stage example of the structure around an AI agent: clear steps, lasting memory, and built-in limits."
         enabled: true
-      # hidden until README is ready
       - name: ai-inference-lab
         url: https://github.com/westailabs/ai-inference-lab
-        blurb: A six-phase lab that builds a working AI service on Google Cloud, all defined in Terraform.
-        enabled: false
+        blurb: "A hands-on lab that builds a working AI inference service on Google Cloud: six Terraform phases, each with a branch and design notes."
+        enabled: true

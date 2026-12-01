@@ -12,7 +12,98 @@ permalink: /local/
 .lp a{color:var(--accent)}
 .lp a:hover{color:var(--text)}
 .lp .wrap{max-width:calc(var(--wrap) + 44px);margin:0 auto;padding:0 22px}
-.lp .lp-hero{padding:72px 0 56px}
+/* /local/ hero. Layer order (back to front): charcoal fallback, the
+   brick-downtown still, a solid charcoal scrim (not a gradient), faint
+   cyan traces on the right, light scanlines, the decorative readout,
+   then the type. The still is cover-sized and left-anchored so the
+   darker street and sky stay under the type. The scrim keeps contrast
+   on the warm shop windows. The photo is illustrative and AI-generated. */
+.lp .lp-hero{
+  position:relative;
+  isolation:isolate;
+  padding:72px 0 80px;
+  background-color:var(--bg);
+  background-image:image-set(
+    url("/assets/local-hero/brick-downtown-1600.avif") type("image/avif"),
+    url("/assets/local-hero/brick-downtown-1600.webp") type("image/webp"),
+    url("/assets/local-hero/brick-downtown-1600.jpg") type("image/jpeg")
+  );
+  background-size:cover;
+  background-position:left center;
+  background-repeat:no-repeat;
+}
+.lp .lp-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:color-mix(in srgb,var(--bg) 50%,transparent);
+  pointer-events:none;
+  z-index:0;
+}
+.lp .lp-hero-traces{
+  position:absolute;
+  top:0;right:0;bottom:0;
+  left:44%;
+  color:var(--accent);
+  pointer-events:none;
+  z-index:1;
+  overflow:hidden;
+}
+.lp .lp-hero-traces svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.lp .lp-hero-texture{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:.05;
+}
+.lp .lp-hero-texture::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3' viewBox='0 0 4 3'%3E%3Cpath d='M0 .5h4' fill='none' stroke='%2394a3b8' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:100% 3px;
+  background-repeat:repeat;
+}
+.lp .lp-hero-readout{
+  position:absolute;
+  right:1.75rem;
+  bottom:1.35rem;
+  margin:0;
+  font-family:var(--mono);
+  font-size:.75rem;
+  line-height:1.5;
+  color:var(--muted);
+  pointer-events:none;
+  z-index:2;
+  white-space:pre;
+  letter-spacing:.01em;
+  padding:.35rem .6rem;
+  background:color-mix(in srgb,var(--bg) 62%,transparent);
+}
+.lp .lp-hero-readout .prompt{color:var(--accent);opacity:.85}
+.lp .lp-hero-readout .cursor{
+  display:inline-block;
+  width:.55em;
+  height:.95em;
+  margin-left:.1em;
+  background:var(--accent);
+  vertical-align:-.12em;
+}
+.lp .lp-hero > .wrap{position:relative;z-index:2}
+@media (max-width:800px) and (max-resolution:1.5dppx){
+  .lp .lp-hero{
+    background-image:image-set(
+      url("/assets/local-hero/brick-downtown-800.avif") type("image/avif"),
+      url("/assets/local-hero/brick-downtown-800.webp") type("image/webp"),
+      url("/assets/local-hero/brick-downtown-800.jpg") type("image/jpeg")
+    );
+  }
+}
 .lp .eyebrow{color:var(--accent);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 12px}
 .lp h1{font-size:clamp(32px,5.4vw,52px);line-height:1.12;margin:0 0 18px}
 .lp h1 em{font-style:normal;color:var(--accent)}
@@ -52,9 +143,14 @@ permalink: /local/
 .lp details p{color:var(--muted);margin:10px 0 2px}
 .lp .contact{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:34px;text-align:center}
 .lp .email{display:block;margin-top:12px;color:var(--muted);font-size:16px}
+.lp .contact .social-links{justify-content:center}
 @media (max-width:720px){
   .lp{font-size:17px}
-  .lp .lp-hero{padding:48px 0 40px}
+  .lp .lp-hero{padding:48px 0 5.5rem;background-position:left center}
+  .lp .lp-hero::before{background:color-mix(in srgb,var(--bg) 72%,transparent);z-index:1}
+  .lp .lp-hero-traces{left:0;z-index:0;opacity:.40}
+  .lp .lp-hero-texture{z-index:0}
+  .lp .lp-hero-readout{right:1.25rem;bottom:1.25rem;font-size:.65rem}
   .lp .two{grid-template-columns:1fr}
   .lp .about{grid-template-columns:1fr}
   .lp .avatar{width:96px;height:96px}
@@ -64,7 +160,27 @@ permalink: /local/
 </style>
 
 <div class="lp">
-<div class="lp-hero"><div class="wrap">
+<div class="lp-hero">
+<div class="lp-hero-traces" aria-hidden="true">
+<svg viewBox="0 0 800 900" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 740 L800 675" stroke-width="1.2" stroke-dasharray="10 16" opacity=".28"/>
+    <path d="M40 790 L800 710" stroke-width="1" stroke-dasharray="6 16" opacity=".20"/>
+    <path d="M120 840 L800 750" stroke-width=".8" stroke-dasharray="4 18" opacity=".14"/>
+    <path d="M700 60 V400" stroke-width=".85" stroke-dasharray="3 14" opacity=".22"/>
+    <path d="M760 60 V280" stroke-width=".7" stroke-dasharray="2 16" opacity=".14"/>
+    <path d="M620 120 h28 v28" stroke-width="1.2" opacity=".36"/>
+    <path d="M788 120 h-28 v28" stroke-width="1.2" opacity=".36"/>
+    <path d="M620 320 h28 v-28" stroke-width="1.2" opacity=".28"/>
+    <path d="M788 320 h-28 v-28" stroke-width="1.2" opacity=".28"/>
+    <rect x="430" y="430" width="130" height="44" rx="1" stroke-width="1.15" opacity=".32"/>
+  </g>
+</svg>
+</div>
+<div class="lp-hero-texture" aria-hidden="true"></div>
+<pre class="lp-hero-readout" aria-hidden="true"><span class="prompt">$</span> west-ai-labs --local
+ready. <span class="cursor"></span></pre>
+<div class="wrap">
   <p class="eyebrow">Springfield &middot; Branson &middot; the Ozarks</p>
   <h1>Your community's <em>AI engineer</em>, from Springfield to Branson.</h1>
   <p class="lede">West AI Labs sets up AI helpers for local businesses that answer your missed calls, chase your unpaid invoices, and remind your clients. Nothing goes out in your name without your OK.</p>
@@ -77,9 +193,9 @@ permalink: /local/
     <h2>The jobs nobody wants, handled</h2>
     <p class="sub">We start with one job you're tired of doing, something that comes up often and is easy to check. Your helper drafts the work, and you approve it with a tap.</p>
     <div class="grid">
-      <div class="card"><h3>Missed calls answered</h3><p>When you can't pick up, callers get a friendly text back, drafted for you to approve, so fewer slip through the cracks.</p></div>
+      <div class="card"><h3>Missed calls answered</h3><p>When you can't pick up, your helper drafts a friendly text back to the caller. It goes out only after you approve it, so fewer calls slip through the cracks.</p></div>
       <div class="card"><h3>Unpaid invoices chased</h3><p>Polite, on-schedule follow-ups for overdue invoices, written in your voice. You see every one before it goes.</p></div>
-      <div class="card"><h3>Appointment reminders</h3><p>Reminders are drafted ahead of each appointment and go out once you OK them, so fewer people forget.</p></div>
+      <div class="card"><h3>Appointment reminders</h3><p>Reminders are drafted ahead of each appointment and go out only after you OK each one, so fewer people forget.</p></div>
       <div class="card"><h3>Review replies</h3><p>Online reviews get a thoughtful reply drafted in your voice, ready for you to approve.</p></div>
       <div class="card"><h3>A morning brief</h3><p>One short page each morning: who called, what's due, what's overdue, and what needs you today.</p></div>
       <div class="card"><h3>Missing documents, rounded up</h3><p>For any office that waits on paperwork from clients: friendly reminders, drafted for your OK, so your team isn't stuck chasing it.</p></div>
@@ -92,13 +208,14 @@ permalink: /local/
     <h2>How it works</h2>
     <p class="sub">Small steps, and you can stop after any of them. You only move ahead if the step before was worth it to you.</p>
     <ol class="steps">
-      <li><b>A free 30-minute look <span class="tag">Free</span></b><span>We talk, at your place, or over the phone, and you walk us through the one job that eats the most of your week. No pitch deck and no jargon. If AI isn't a good fit, we'll tell you.</span></li>
-      <li><b>An assessment</b><span>We map how the work gets done today, sort out what's safe to hand to a helper and what isn't, and give you a short plan with the top few jobs worth doing first.</span></li>
-      <li><b>A two-week pilot</b><span>Your helper does the job, but nothing goes out on its own. In week one you just read the drafts. In week two, what you approve goes out. At the end you get a one-page before-and-after, and you decide.</span></li>
+      <li><b>A free 30-minute look <span class="tag">Free</span></b><span>We talk, at your place, by video, or over the phone, and you walk us through the one job that eats the most of your week. No pitch deck and no jargon. If AI isn't a good fit, we'll tell you.</span></li>
+      <li><b>A paid assessment</b><span>We map how the work gets done today, sort out what's safe to hand to a helper and what isn't, and agree in writing what the helper may see and what stays manual. You get a short plan with the top few jobs worth doing first. We price it in writing after the free look.</span></li>
+      <li><b>A two-week pilot</b><span>We measure where things stand first, so the before-and-after is real. Your helper does the job, but nothing goes out on its own. In week one you just read the drafts. In week two, what you approve goes out. At the end you get a one-page before-and-after, and you decide.</span></li>
       <li><b>Setup</b><span>If the pilot earned it, we set the helper up properly on your own accounts at a fixed price agreed up front, show your team how to use it, and write down how it all works.</span></li>
-      <li><b>Monthly care</b><span>We keep an eye on things, fix what breaks, adjust as your business changes, and send a short report each month. You can leave any time. If you leave, the accounts and files are yours, with written notes on how it all works.</span></li>
+      <li><b>Monthly care</b><span>We keep an eye on things, fix what breaks during business hours (response times agreed in writing), adjust as your business changes, and send a short report each month. You can leave any time. If you leave, the accounts and files are yours, with written notes on how it all works.</span></li>
     </ol>
     <p class="sub" style="margin-top:22px">Pricing depends on the job and your setup, so we give it to you after the free look, in writing, before any work starts.</p>
+    <p class="sub">We take on two new businesses at a time so each one gets real attention.</p>
   </div>
 </section>
 
@@ -109,8 +226,9 @@ permalink: /local/
     <ul class="checks">
       <li><b>Nothing goes out without your OK.</b> No message in your name and no money moves until you approve it.</li>
       <li><b>You own your accounts.</b> Every account, phone number, and file stays in your business's name. You can remove our access any time.</li>
-      <li><b>Sensitive files stay on a computer you own.</b> Financial records, account numbers, and client files don't get sent off to an online service. When that work needs AI, it runs on a computer in your office. If it can't be done that way, that step stays manual.</li>
-      <li><b>Drafts first, always.</b> Every helper starts out only drafting, and earns more trust one step at a time.</li>
+      <li><b>The most sensitive records stay on a computer you own.</b> Bank and card numbers, tax documents, and full client files are not sent to an online AI service. When that work needs AI, it can run on a computer in your office. That option is not offered yet, so that step stays manual. Everyday helpers, like a missed-call text or a payment reminder with a name, invoice number, amount, and due date, may use an online service in your name, and only with the fields we agree on in writing.</li>
+      <li><b>Clear limits.</b> We don't take on medical or health-records work, including health insurance claims. Helpers don't send automated or bulk text messages. Every text is a draft you approve before it goes out.</li>
+      <li><b>Drafts first, always.</b> Helpers draft, and you decide what goes out. Anything beyond drafting is a task you approve in writing, and we don't do automated or bulk texting.</li>
       <li><b>A clean exit.</b> If you leave, the accounts and files are yours, with written notes on how it all works.</li>
     </ul>
   </div>
@@ -126,7 +244,7 @@ permalink: /local/
       <p class="sub" style="margin-bottom:12px">Around Springfield and Branson, that might be:</p>
       <ul class="checks">
         <li>Service businesses and trades that miss calls while they're on a job</li>
-        <li>Offices that book appointments and chase no-shows</li>
+        <li>Offices that book appointments and chase no-shows (not medical or health practices)</li>
         <li>Shops and restaurants that want every review answered</li>
         <li>Accounting, insurance, and property offices waiting on paperwork from clients</li>
         <li>Any owner who'd rather spend evenings on something other than paperwork</li>
@@ -143,6 +261,7 @@ permalink: /local/
       <h2>About Jason</h2>
       <p>Jason West is a Navy veteran with 30+ years in software and systems engineering who works today as an AI Platform Engineer. He lives in Springfield and founded West AI Labs to bring practical, supervised AI to the businesses around him.</p>
       <p style="color:var(--muted)">He runs his own work on AI helpers every day under the same rules we set up for you: drafts first, and nothing goes out without a person's OK. We only recommend what we'd trust in our own work.</p>
+      {% include social-links.html links=site.data.social.personal %}
     </div>
   </div>
 </section>
@@ -150,10 +269,10 @@ permalink: /local/
 <section id="faq">
   <div class="wrap">
     <h2>Common questions</h2>
-    <details><summary>What does it cost?</summary><p>The first look is free. After it, we give you a written price for the next step before any work starts. Your helper also runs on a few accounts in your name, and we'll show you those costs up front. If sensitive work needs a computer in your office, we'll price that up front too.</p></details>
+    <details><summary>What does it cost?</summary><p>The first look is free. After it, we give you a written price for the next step before any work starts. Your helper also runs on a few accounts in your name, and we'll show you those costs up front. A computer in your office for sensitive work is not offered yet. If we offer it later, we'll price it in writing before any of that work starts.</p></details>
     <details><summary>Do I need to be good with computers?</summary><p>No. If you can read a text and tap "approve," you can run this. We handle the setup and show your team how it works.</p></details>
-    <details><summary>Will it talk to my customers on its own?</summary><p>No. Every helper starts by drafting only, and nothing goes out in your name without your OK.</p></details>
-    <details><summary>Is my clients' information safe?</summary><p>Sensitive files stay on a computer you own, and you keep control of every account. We agree in writing on what the helper can see and what it can't.</p></details>
+    <details><summary>Will it talk to my customers on its own?</summary><p>No. Helpers draft, and nothing goes out in your name without your OK. Helpers don't send automated or bulk text messages.</p></details>
+    <details><summary>Is my clients' information safe?</summary><p>The most sensitive records, like bank and card numbers, tax documents, and full client files, stay on a computer you own and are not sent to an online AI service. A computer in your office for that work is not offered yet, so those steps stay manual. Everyday helpers, like a missed-call text or a payment reminder, may use an online service in your name, with only the fields we agree on in writing. You keep control of every account.</p></details>
     <details><summary>What if it isn't working for us?</summary><p>Then we stop. The pilot exists so you can find out before you commit. If you leave, the accounts and files are yours, with written notes on how it all works.</p></details>
   </div>
 </section>
@@ -165,8 +284,9 @@ permalink: /local/
       <h2>Contact us</h2>
       <p>Let's find the job you'd most like to hand off</p>
       <p class="sub" style="margin:0 auto 12px">Book a free 30-minute look. No pressure and no jargon, just a conversation about your week.</p>
-      <a class="lp-btn" href="mailto:info@westailabs.com?subject=Free%2030-minute%20look">Email us to book a free look</a>
-      <a class="email" href="mailto:info@westailabs.com?subject=Free%2030-minute%20look">info@westailabs.com</a>
+      <a class="lp-btn" href="mailto:{{ site.data.social.email }}?subject=Free%2030-minute%20look">Email us to book a free look</a>
+      <a class="email" href="mailto:{{ site.data.social.email }}?subject=Free%2030-minute%20look">{{ site.data.social.email }}</a>
+      {% include social-links.html links=site.data.social.company %}
     </div>
   </div>
 </section>
