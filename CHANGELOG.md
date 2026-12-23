@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Changed — research published (`chore/publish-ozarks-article`)
+- Published *Where private AI fits in the Ozarks economy: five local markets* (`/research/where-private-ai-fits-ozarks-economy/`): `status: published`, `published: true`, and `date`/`last_updated` set to 2026-12-23 (approved by Jason West, 20 Dec 2026).
+
 ### Added — research (`research/ozarks-five-markets`)
 - Draft research article: *Where private AI fits in the Ozarks economy: five local markets* (`_research/where-private-ai-fits-ozarks-economy.md`, `/research/where-private-ai-fits-ozarks-economy/`), on what a firm can hand to a private assistant, and what stays with a person, in five Springfield-metro markets. Front matter is `status: draft` and `published: false` so the page stays off the live site, feed, and sitemap until Jason approves it. On approval, set `date` and `last_updated` to the actual publish day: the draft is dated 2026-12-15, and Jekyll hides future-dated items. Every figure is linked to its source.
 

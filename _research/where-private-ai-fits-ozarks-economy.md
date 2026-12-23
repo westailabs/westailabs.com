@@ -2,12 +2,12 @@
 layout: research
 category: "Perspectives"
 title: "Where private AI fits in the Ozarks economy: five local markets"
-date: 2026-12-15
-last_updated: 2026-12-15
+date: 2026-12-23
+last_updated: 2026-12-23
 tags: [local-ai, ozarks, accounting, banking, healthcare, law, manufacturing]
 excerpt: "Not AI for everyone. Five local markets that already hold data they can't casually send to someone else's cloud, and what should stay with a person."
-status: draft
-published: false
+status: published
+published: true
 permalink: /research/where-private-ai-fits-ozarks-economy/
 ---
 
