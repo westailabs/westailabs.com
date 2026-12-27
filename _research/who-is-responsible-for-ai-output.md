@@ -11,8 +11,6 @@ published: true
 permalink: /research/who-is-responsible-for-ai-output/
 ---
 
-An AI model cannot be sued, disciplined, or embarrassed. Responsibility lands in three layers: the vendor that makes the claims, the company that sets the controls, and the person who puts their name on the work.
-
 *By Jason West · West AI Labs · December 2026*
 
 ---
@@ -87,7 +85,7 @@ Models will keep getting faster and more fluent, which makes fluent mistakes eas
 
 ## Sources
 
-- *Mata v. Avianca, Inc.*, 678 F. Supp. 3d 443 (S.D.N.Y. 2023), No. 22-cv-1461 (PKC), Opinion and Order on Sanctions (Judge P. Kevin Castel, June 22, 2023): [Justia Court Opinion PDF](https://cases.justia.com/static/pdf-js/web/?file=/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/0.pdf?ts=1687525481)
+- *Mata v. Avianca, Inc.*, 678 F. Supp. 3d 443 (S.D.N.Y. 2023), No. 22-cv-1461 (PKC), Opinion and Order on Sanctions (Judge P. Kevin Castel, June 22, 2023): [Justia Court Opinion PDF](https://cases.justia.com/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/0.pdf)
 - *Moffatt v. Air Canada*, 2024 BCCRT 149 (Civil Resolution Tribunal of British Columbia, February 14, 2024): [CanLII Decision](https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html)
 - European Commission AI Act Service Desk, *Article 16: Obligations of providers of high-risk AI systems* (Regulation (EU) 2024/1689): [EU AI Act Article 16](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-16)
 - European Commission AI Act Service Desk, *Article 26: Obligations of deployers of high-risk AI systems* (Regulation (EU) 2024/1689): [EU AI Act Article 26](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26)
