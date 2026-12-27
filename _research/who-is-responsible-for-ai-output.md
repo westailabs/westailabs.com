@@ -13,7 +13,7 @@ permalink: /research/who-is-responsible-for-ai-output/
 
 An AI model cannot be sued, disciplined, or embarrassed. Responsibility lands in three layers: the vendor that makes the claims, the company that sets the controls, and the person who puts their name on the work.
 
-*Draft by Jason West · West AI Labs · December 2026*
+*By Jason West · West AI Labs · December 2026*
 
 ---
 
