@@ -2,6 +2,9 @@
 
 ## [Unreleased] — 2026-11-29
 
+### Added — research (`research/ai-output-accountability`)
+- New research article: *Who Is Responsible for AI Output?* (`_research/who-is-responsible-for-ai-output.md`, `/research/who-is-responsible-for-ai-output/`), on how responsibility for AI output divides across the vendor, the organization that deploys it, and the person who approves or shares it, with the approval-fatigue counterpoint. Cites *Mata v. Avianca*, *Moffatt v. Air Canada*, and EU AI Act Articles 16 and 26. `status: published`, `published: true`, and `date`/`last_updated` set to 2026-12-27 (approved by Jason West, 27 Dec 2026).
+
 ### Changed — research published (`chore/publish-ozarks-article`)
 - Published *Where private AI fits in the Ozarks economy: five local markets* (`/research/where-private-ai-fits-ozarks-economy/`): `status: published`, `published: true`, and `date`/`last_updated` set to 2026-12-23 (approved by Jason West, 20 Dec 2026).
 
